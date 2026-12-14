@@ -53,10 +53,17 @@ def laden(suche):
         "field_subevent_tags_target_id": ""
     }
 
-    if suche == "Jazz":
+      kategorien = {
+        "Jazz": "28104",
+        "Klassik": "27899",
+        "Konzerte": "27886",
+        "Pop": "27889"
+    }
+
+    if suche in kategorien:
         parameter["title"] = ""
-        parameter["field_category_one_target_id[]"] = "28104"
-        parameter["field_category_two_target_id"] = "Jazz (28104)"
+        parameter["field_category_one_target_id[]"] = kategorien[suche]
+        parameter["field_category_two_target_id"] = ""
 
     url = BASIS + "?" + urllib.parse.urlencode(parameter)
 
