@@ -1,25 +1,187 @@
 {
   "projekt": "MUENCHEN LIVE",
-  "demo": true,
-  "aktualisiert": null,
+  "demo": false,
+  "aktualisiert": "2026-12-14T20:24:27+01:00",
   "konzerte": [
     {
-      "datum": "18 DEZ | 20:00",
-      "kuenstler": "Indie Night",
-      "location": "Milla Club",
-      "genre": "INDIE / ALTERNATIVE",
-      "info1": "Atmosphaerische Gitarren",
-      "info2": "in intimer Clubatmosphaere.",
-      "preis": "25 EUR"
+      "datum": "14 DEZ | 20:00",
+      "kuenstler": "Mor ve Oetesi",
+      "location": "Muffathalle",
+      "genre": "KONZERT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
     },
     {
-      "datum": "19 DEZ | 20:30",
-      "kuenstler": "Jazz Session",
-      "location": "Unterfahrt",
-      "genre": "MODERN JAZZ",
-      "info1": "Spannende Improvisationen",
-      "info2": "und musikalische Entdeckungen.",
-      "preis": "22 EUR"
+      "datum": "14 DEZ | 20:00",
+      "kuenstler": "Poetry Slam",
+      "location": "Ampere",
+      "genre": "POETRY SLAM",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "15 DEZ | 20:00",
+      "kuenstler": "Des Radl draht se weida Tour 2026",
+      "location": "Ampere",
+      "genre": "KONZERT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "16 DEZ | Zeit offen",
+      "kuenstler": "Sound and Experiment SAE002 Release",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "17 DEZ | Zeit offen",
+      "kuenstler": "CHORRRRR der Freien Szene",
+      "location": "Import Export",
+      "genre": "WORKSHOP",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "18 DEZ | Zeit offen",
+      "kuenstler": "blechsonne Muenchen",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "19 DEZ | 19:30",
+      "kuenstler": "Endstation Sehnsucht Tour 2026",
+      "location": "Ampere",
+      "genre": "KONZERT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "19 DEZ | 23:00",
+      "kuenstler": "Samba, Pagode, Funk, MPB (Música Popular Brasileira) uvm.",
+      "location": "Ampere",
+      "genre": "LIVE EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "19 DEZ | Zeit offen",
+      "kuenstler": "Realitaet verschwimmt- Liebe bleibt Vol. 4",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "20 DEZ | 20:00",
+      "kuenstler": "Weihnachtsshow 2026",
+      "location": "Ampere",
+      "genre": "KONZERT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "20 DEZ | Zeit offen",
+      "kuenstler": "new basement pres.: Winter Basement Vol. 5",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "22 DEZ | Zeit offen",
+      "kuenstler": "TurnTableTennis",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "28 DEZ | Zeit offen",
+      "kuenstler": "Happy Life - Release Show",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "29 DEZ | Zeit offen",
+      "kuenstler": "The Tonecooks + Flamino Hot + Colectivo Racha",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "31 DEZ | 22:00",
+      "kuenstler": "Fancy Footwork, Old but Gold Floor, Transglobal",
+      "location": "Muffatwerk All-Area",
+      "genre": "PARTY",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "05 JAN | 20:30",
+      "kuenstler": "mit Elena Rud, NIKRA, Fahrlænd",
+      "location": "Muffatwerk",
+      "genre": "LIVE EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "08 JAN | Zeit offen",
+      "kuenstler": "Oktagon pres.: Frequency Connection",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "09 JAN | Zeit offen",
+      "kuenstler": "Balkan Beats Best",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "12 JAN | Zeit offen",
+      "kuenstler": "Tanz Performance",
+      "location": "Muffathalle -12.01.27 & 13.01.27",
+      "genre": "LIVE EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "13 JAN | Zeit offen",
+      "kuenstler": "target pres.: DONKEY KID",
+      "location": "Import Export",
+      "genre": "EVENT",
+      "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
     }
   ]
 }
