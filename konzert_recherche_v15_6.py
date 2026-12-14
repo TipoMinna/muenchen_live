@@ -609,7 +609,12 @@ for nummer, (url, info) in enumerate(
         print("DETAILSEITE:", nummer)
         print("TITEL:", info["titel"])
         print("JSON-LD EVENTS:", len(events))
-
+for event in events:
+    print("DEBUG TITEL:", event.get("name"))
+    print("DEBUG DATUM:", event.get("startDate"))
+    print("DEBUG BESCHREIBUNG:", event.get("description"))
+    print("DEBUG KÜNSTLER:", event.get("performer"))
+    print("DEBUG TYP:", event.get("@type"))
         for event in events:
 
             titel = event.get(
