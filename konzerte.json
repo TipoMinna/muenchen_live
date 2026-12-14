@@ -1,7 +1,7 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-14T20:36:06+01:00",
+  "aktualisiert": "2026-12-14T20:50:48+01:00",
   "konzerte": [
     {
       "datum": "14 DEZ | 20:00",
@@ -22,6 +22,15 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "14 DEZ | 20:30",
+      "kuenstler": "The Munich Lab Band",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "Wenn kraftvolle Bigband-Sounds",
+      "info2": "auf filigrane Klangwelten...",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "15 DEZ | 20:00",
       "kuenstler": "Des Radl draht se weida Tour 2026",
       "location": "Ampere",
@@ -31,11 +40,38 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "15 DEZ | 20:30",
+      "kuenstler": "Tineke Postma Group",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "Dass die Saxofonistin Tineke",
+      "info2": "Postma 2020 von der Académi...",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "16 DEZ | 20:30",
+      "kuenstler": "Wolfgang Muthspiel CONFLUENCE",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "Live Jazz in der Unterfahrt",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "16 DEZ | Zeit offen",
       "kuenstler": "Sound and Experiment SAE002 Release",
       "location": "Import Export",
       "genre": "EVENT",
       "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "17 DEZ | 20:30",
+      "kuenstler": "Tania Giannouli & Nils Petter Molvær",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "Live Jazz in der Unterfahrt",
       "info2": "Details beim Veranstalter",
       "preis": "Unbekannt"
     },
@@ -55,6 +91,15 @@
       "genre": "CLUB / ELECTRONIC",
       "info1": "Elektronische Clubkultur",
       "info2": "Programm: Rote Sonne",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "18 DEZ | 20:30",
+      "kuenstler": "Claus Raible Quintet",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "Da steckt drin was drueber",
+      "info2": "steht: Pianist Claus Raible...",
       "preis": "Unbekannt"
     },
     {
@@ -81,6 +126,15 @@
       "location": "Ampere",
       "genre": "KONZERT",
       "info1": "Aktuelle Veranstaltung",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "19 DEZ | 20:30",
+      "kuenstler": "Lisa Wahlandt",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "Live Jazz in der Unterfahrt",
       "info2": "Details beim Veranstalter",
       "preis": "Unbekannt"
     },
@@ -121,12 +175,39 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "20 DEZ | 20:30",
+      "kuenstler": "Jam Session",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "Im Dezember uebernimmt die",
+      "info2": "Posaunistin Marie Kuhar die...",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "20 DEZ | Zeit offen",
       "kuenstler": "new basement pres.: Winter Basement Vol. 5",
       "location": "Import Export",
       "genre": "EVENT",
       "info1": "Aktuelle Veranstaltung",
       "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "21 DEZ | 20:30",
+      "kuenstler": "Jazzrausch Bigband",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "Live Jazz in der Unterfahrt",
+      "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "22 DEZ | 20:30",
+      "kuenstler": "AZOLIA",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "In einer Woche, am 29.",
+      "info2": "Dezember also, jaehrt sich...",
       "preis": "Unbekannt"
     },
     {
