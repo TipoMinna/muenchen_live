@@ -1,0 +1,25 @@
+{
+  "projekt": "MUENCHEN LIVE",
+  "demo": true,
+  "aktualisiert": null,
+  "konzerte": [
+    {
+      "datum": "18 DEZ | 20:00",
+      "kuenstler": "Indie Night",
+      "location": "Milla Club",
+      "genre": "INDIE / ALTERNATIVE",
+      "info1": "Atmosphaerische Gitarren",
+      "info2": "in intimer Clubatmosphaere.",
+      "preis": "25 EUR"
+    },
+    {
+      "datum": "19 DEZ | 20:30",
+      "kuenstler": "Jazz Session",
+      "location": "Unterfahrt",
+      "genre": "MODERN JAZZ",
+      "info1": "Spannende Improvisationen",
+      "info2": "und musikalische Entdeckungen.",
+      "preis": "22 EUR"
+    }
+  ]
+}
