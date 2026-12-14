@@ -17,4 +17,4 @@ jobs:
           python-version: '3.12'
 
       - name: Veranstaltungsdetailseite testen
-        run: python quellentest_detailseite.py
+        run: python quellentest_mehrere_details.py
