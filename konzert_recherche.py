@@ -2,6 +2,7 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from urllib.request import Request, urlopen
 
 VERANSTALTUNGSORTE = [
     "Rote Sonne",
@@ -24,7 +25,6 @@ VERANSTALTUNGSORTE = [
     "Nationaltheater",
     "Unterfahrt"
 ]
-from urllib.request import Request, urlopen
 
 QUELLEN = {
     "Import Export": "https://import-export.cc/",
@@ -32,8 +32,10 @@ QUELLEN = {
     "Muffathalle und Ampere": "https://www.muffatwerk.de/"
 }
 
+
 def online_recherche():
     print("\nONLINE-RECHERCHE")
+    erfolgreich = 0
 
     for name, url in QUELLEN.items():
         try:
@@ -47,9 +49,17 @@ def online_recherche():
 
             print(f"{name}: Erreichbar")
             print(f"Geladene Daten: {len(html)} Bytes")
+            erfolgreich += 1
 
         except Exception as fehler:
             print(f"{name}: Fehler - {fehler}")
+
+    print(f"\nErreichbare Quellen: {erfolgreich}/{len(QUELLEN)}")
+
+    if erfolgreich == 0:
+        raise RuntimeError("Keine Veranstaltungsquelle erreichbar")
+
+
 def main():
     heute = datetime.now(ZoneInfo("Europe/Berlin")).date()
     ende = heute + timedelta(days=30)
@@ -69,7 +79,9 @@ def main():
 
     print("Vorhandene Konzertdatei erfolgreich gelesen.")
     print("Vorbereitung abgeschlossen.")
-        online_recherche()
+
+    online_recherche()
+
 
 if __name__ == "__main__":
     main()
