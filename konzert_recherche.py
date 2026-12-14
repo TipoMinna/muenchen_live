@@ -10,7 +10,8 @@ QUELLEN = {
     "Import Export": "https://import-export.cc/",
     "Muffatwerk": "https://www.muffatwerk.de/",
     "Rote Sonne": "https://rote-sonne.com/",
-    "Unterfahrt": "https://www.unterfahrt.de/"
+    "Unterfahrt": "https://www.unterfahrt.de/",
+    "Feierwerk": "https://www.feierwerk.de/konzert-kulturprogramm/kkp"
 }
 
 DATEI = Path("konzerte.json")
@@ -28,7 +29,7 @@ MONATE = [
 veranstaltungen = []
 fehler_quellen = []
 
-print("MUENCHEN LIVE V12")
+print("MUENCHEN LIVE V13")
 print(f"Zeitraum: {heute} bis {ende}")
 
 
@@ -339,6 +340,42 @@ def unterfahrt(texte):
         hinzufuegen(datum, titel, "Unterfahrt", zeit, "Jazz", beschreibung)
 
 
+def feierwerk(texte):
+    for i, text in enumerate(texte):
+        if not re.fullmatch(r"(?:Mo|Di|Mi|Do|Fr|Sa|So)\.\s*\|", text, re.I):
+            continue
+        if i + 4 >= len(texte):
+            continue
+        datum = datum_erkennen(texte[i + 1])
+        if not datum:
+            continue
+        j = i + 2
+        ort = texte[j].lstrip("| ").strip()
+        if not texte[j].startswith("|") or not ort:
+            continue
+        j += 1
+        while j < len(texte) and texte[j].lstrip("| ").strip() == ort:
+            j += 1
+        if j + 1 >= len(texte):
+            continue
+        titel = texte[j]
+        genre = texte[j + 1]
+        if not genre.startswith("|") or not genre.lstrip("| "):
+            continue
+        if re.search(r"abgesagt|cancelled|entfällt", titel, re.I):
+            continue
+        weitere = []
+        k = j + 2
+        while k + 1 < len(texte) and not texte[k].startswith("|") and texte[k + 1].startswith("|"):
+            if re.fullmatch(r"(?:Mo|Di|Mi|Do|Fr|Sa|So)\.\s*\|?", texte[k], re.I):
+                break
+            if not titel_gueltig(texte[k]):
+                break
+            weitere.append(texte[k])
+            k += 2
+        hinzufuegen(datum, titel, "Feierwerk / " + ort, "", genre.lstrip("| "), ", ".join(weitere))
+
+
 def display_text(text):
 
     ersetzungen = {
@@ -379,6 +416,11 @@ def display_format(event):
     if event["ort"] == "Rote Sonne":
         info1 = "Elektronische Clubkultur"
         info2 = "Programm: Rote Sonne"
+
+    if event["ort"].startswith("Feierwerk / "):
+        weitere = display_text(event.get("beschreibung", ""))
+        info1 = ("Weitere Band: " + weitere)[:30] if weitere else "Live im Feierwerk"
+        info2 = "Live im Feierwerk" if weitere else "Details beim Veranstalter"
 
     if event["ort"] == "Unterfahrt":
         info1 = "Live Jazz in der Unterfahrt"
@@ -427,6 +469,9 @@ for ort, url in QUELLEN.items():
 
         elif ort == "Unterfahrt":
             unterfahrt(texte)
+
+        elif ort == "Feierwerk":
+            feierwerk(texte)
 
         anzahl = len(veranstaltungen) - vorher
 
@@ -521,7 +566,7 @@ else:
     print("KONZERTDATEI ERFOLGREICH AKTUALISIERT")
     print("Gespeicherte Veranstaltungen:",
           len(veranstaltungen))
-    print("DISPLAY-FORMAT V12")
+    print("DISPLAY-FORMAT V13")
 
 print()
-print("MUENCHEN LIVE V12 ABGESCHLOSSEN")
+print("MUENCHEN LIVE V13 ABGESCHLOSSEN")
