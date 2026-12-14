@@ -10,7 +10,11 @@ QUELLEN = {
     "Import Export": "https://import-export.cc/",
     "Muffatwerk": "https://www.muffatwerk.de/"
 }
-
+TEST_QUELLEN = {
+    "Rote Sonne": "https://rote-sonne.com/",
+    "Unterfahrt": "https://www.unterfahrt.de/",
+    "Jazzbar Vogler": "https://www.jazzbar-vogler.com/"
+}
 DATEI = Path("konzerte.json")
 
 jetzt = datetime.now(ZoneInfo("Europe/Berlin"))
@@ -422,3 +426,34 @@ else:
 
 print()
 print("MUENCHEN LIVE V9 ABGESCHLOSSEN")
+print()
+print("=" * 50)
+print("MUENCHEN LIVE V10 - QUELLENTEST")
+print("=" * 50)
+
+for ort, url in TEST_QUELLEN.items():
+
+    print()
+    print("RECHERCHE:", ort)
+
+    try:
+        texte = lade_webseite(url)
+
+        print("Webseite erreichbar")
+        print("Textabschnitte:", len(texte))
+
+        for i, text in enumerate(texte):
+
+            if datum_erkennen(text):
+
+                print()
+                print("DATUMSTREFFER:")
+
+                for zeile in texte[max(0, i-4):i+8]:
+                    print(zeile)
+
+    except Exception as fehler:
+        print("FEHLER:", fehler)
+
+print()
+print("V10 QUELLENTEST ABGESCHLOSSEN")
