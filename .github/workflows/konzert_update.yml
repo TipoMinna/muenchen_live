@@ -6,7 +6,7 @@ on:
     - cron: '0 6 * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   konzert-update:
@@ -23,3 +23,15 @@ jobs:
 
       - name: Konzertrecherche starten
         run: python konzert_recherche.py
+
+      - name: Konzertdatei veroeffentlichen
+        run: |
+          git config user.name "Muenchen Live Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add konzerte.json
+          if git diff --cached --quiet; then
+            echo "Keine Aenderungen vorhanden."
+          else
+            git commit -m "Automatisches Konzert-Update"
+            git push
+          fi
