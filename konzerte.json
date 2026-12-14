@@ -1,7 +1,7 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-14T20:50:48+01:00",
+  "aktualisiert": "2026-12-14T21:09:52+01:00",
   "konzerte": [
     {
       "datum": "14 DEZ | 20:00",
@@ -31,6 +31,15 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "14 DEZ | Zeit offen",
+      "kuenstler": "The Tubs",
+      "location": "Feierwerk / Kranhalle",
+      "genre": "INDIE-ROCK",
+      "info1": "Weitere Band: J Mahon",
+      "info2": "Live im Feierwerk",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "15 DEZ | 20:00",
       "kuenstler": "Des Radl draht se weida Tour 2026",
       "location": "Ampere",
@@ -55,6 +64,15 @@
       "genre": "JAZZ",
       "info1": "Live Jazz in der Unterfahrt",
       "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "16 DEZ | Zeit offen",
+      "kuenstler": "Half Me",
+      "location": "Feierwerk / Hansa 39",
+      "genre": "HEAVY METAL",
+      "info1": "Weitere Band: Prompts",
+      "info2": "Live im Feierwerk",
       "preis": "Unbekannt"
     },
     {
@@ -145,6 +163,15 @@
       "genre": "LIVE EVENT",
       "info1": "Aktuelle Veranstaltung",
       "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "19 DEZ | Zeit offen",
+      "kuenstler": "I Set Fire",
+      "location": "Feierwerk / Hansa 39",
+      "genre": "METAL",
+      "info1": "Weitere Band: Chromantic Flash",
+      "info2": "Live im Feierwerk",
       "preis": "Unbekannt"
     },
     {
