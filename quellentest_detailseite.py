@@ -8,19 +8,24 @@ URL = (
     "konzerte/adventsmusik-live-vom-rathausbalkon"
 )
 
+AUSBLENDEN = {
+    "script", "style", "noscript",
+    "svg", "header", "footer", "nav",
+    "form", "button"
+}
+
 
 class DetailParser(HTMLParser):
 
     def __init__(self):
         super().__init__()
 
-        self.text = []
         self.meta = {}
         self.json_ld = []
+        self.text = []
+        self.stack = []
         self.script_type = None
         self.script_content = []
-        self.title_active = False
-        self.page_title = []
 
     def handle_starttag(self, tag, attrs):
 
@@ -33,28 +38,35 @@ class DetailParser(HTMLParser):
             )
 
             if name:
-                self.meta[name] = attrs.get("content", "")
+                self.meta[name] = attrs.get(
+                    "content", ""
+                )
 
         if tag == "script":
             self.script_type = attrs.get("type")
             self.script_content = []
 
-        if tag == "title":
-            self.title_active = True
+        if tag not in {
+            "area", "base", "br", "col", "embed",
+            "hr", "img", "input", "link", "meta",
+            "param", "source", "track", "wbr"
+        }:
+            self.stack.append(tag)
 
     def handle_data(self, data):
 
-        if self.script_type == "application/ld+json":
-            self.script_content.append(data)
+        if self.script_type:
+            if self.script_type == "application/ld+json":
+                self.script_content.append(data)
+            return
 
-        elif self.title_active:
-            self.page_title.append(data)
+        if any(tag in AUSBLENDEN for tag in self.stack):
+            return
 
-        elif not self.script_type:
-            text = " ".join(data.split())
+        text = " ".join(data.split())
 
-            if text:
-                self.text.append(text)
+        if text:
+            self.text.append(text)
 
     def handle_endtag(self, tag):
 
@@ -62,18 +74,22 @@ class DetailParser(HTMLParser):
 
             if self.script_type == "application/ld+json":
 
-                inhalt = "".join(self.script_content)
-
                 try:
-                    self.json_ld.append(json.loads(inhalt))
+                    daten = json.loads(
+                        "".join(self.script_content)
+                    )
+
+                    self.json_ld.append(daten)
+
                 except Exception:
                     pass
 
             self.script_type = None
             self.script_content = []
 
-        if tag == "title":
-            self.title_active = False
+        if tag in self.stack:
+            position = len(self.stack) - 1 - self.stack[::-1].index(tag)
+            self.stack = self.stack[:position]
 
 
 def events_finden(obj):
@@ -90,6 +106,7 @@ def events_finden(obj):
         if any(
             "Event" in eintrag
             for eintrag in typ
+            if isinstance(eintrag, str)
         ):
             ergebnisse.append(obj)
 
@@ -104,8 +121,25 @@ def events_finden(obj):
     return ergebnisse
 
 
+def beschreibung_auswerten(text):
+
+    muster = [
+        r"\b\d{1,2}\.\s*[A-Za-zÄÖÜäöü]+\s+\d{4}\b",
+        r"\b\d{1,2}:\d{2}\s*Uhr\b"
+    ]
+
+    treffer = []
+
+    for regex in muster:
+        treffer.extend(
+            re.findall(regex, text, re.IGNORECASE)
+        )
+
+    return list(dict.fromkeys(treffer))
+
+
 print("MUENCHEN LIVE V15.3")
-print("QUELLENTEST DETAILSEITE")
+print("BEREINIGTER DETAILSEITEN-PARSER")
 print("=" * 55)
 
 anfrage = urllib.request.Request(
@@ -133,10 +167,6 @@ try:
     parser.feed(html)
 
     print()
-    print("SEITENTITEL")
-    print(" ".join(parser.page_title))
-
-    print()
     print("META-INFORMATIONEN")
     print("=" * 55)
 
@@ -147,24 +177,25 @@ try:
         "og:url"
     ]:
 
-        print(name + ":", parser.meta.get(name, "NICHT GEFUNDEN"))
-
-    print()
-    print("STRUKTURIERTE VERANSTALTUNGSDATEN")
-    print("=" * 55)
+        print(
+            name + ":",
+            parser.meta.get(name, "NICHT GEFUNDEN")
+        )
 
     events = []
 
     for daten in parser.json_ld:
         events.extend(events_finden(daten))
 
-    print("JSON-LD VERANSTALTUNGEN:", len(events))
+    print()
+    print("STRUKTURIERTE VERANSTALTUNGSDATEN")
+    print("=" * 55)
 
     for event in events:
 
         print()
         print("TITEL:", event.get("name", ""))
-        print("DATUM:", event.get("startDate", ""))
+        print("START:", event.get("startDate", ""))
         print("ENDE:", event.get("endDate", ""))
         print("BESCHREIBUNG:", event.get("description", ""))
 
@@ -173,27 +204,42 @@ try:
         if isinstance(ort, dict):
             print("ORT:", ort.get("name", ""))
 
+            adresse = ort.get("address", {})
+
+            if isinstance(adresse, dict):
+                print(
+                    "ADRESSE:",
+                    adresse.get("streetAddress", "")
+                )
+
         kuenstler = event.get("performer", [])
 
         if isinstance(kuenstler, dict):
             kuenstler = [kuenstler]
 
-        if isinstance(kuenstler, list):
-
-            for person in kuenstler:
-                if isinstance(person, dict):
-                    print(
-                        "MITWIRKENDE:",
-                        person.get("name", "")
-                    )
-
-    print()
-    print("SICHTBARER SEITENTEXT")
-    print("=" * 55)
+        for person in kuenstler:
+            if isinstance(person, dict):
+                print(
+                    "MITWIRKENDE:",
+                    person.get("name", "")
+                )
 
     sichtbarer_text = " ".join(parser.text)
 
+    print()
+    print("BEREINIGTER SEITENTEXT")
+    print("=" * 55)
+
     print(sichtbarer_text[:7000])
+
+    print()
+    print("ZUSAETZLICHE TERMINE IN DER BESCHREIBUNG")
+    print("=" * 55)
+
+    for treffer in beschreibung_auswerten(
+        sichtbarer_text
+    ):
+        print(treffer)
 
     print()
     print("ERGEBNIS")
@@ -205,8 +251,8 @@ try:
     print("VERANSTALTUNGEN:", len(events))
 
     print()
-    print("QUELLENTEST DETAILSEITE ABGESCHLOSSEN")
+    print("V15.3 DETAILSEITEN-TEST ABGESCHLOSSEN")
 
 except Exception as e:
 
-    print("FEHLER BEIM ABRUF:", str(e))
+    print("FEHLER:", str(e))
