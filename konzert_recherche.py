@@ -1,6 +1,7 @@
 import re
 import json
 import urllib.request
+from pathlib import Path
 from html.parser import HTMLParser
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
@@ -10,12 +11,15 @@ QUELLEN = {
     "Muffatwerk": "https://www.muffatwerk.de/"
 }
 
+DATEI = Path("konzerte.json")
+
 heute = datetime.now(ZoneInfo("Europe/Berlin")).date()
 ende = heute + timedelta(days=30)
 
 veranstaltungen = []
+fehler_quellen = []
 
-print("MUENCHEN LIVE V7")
+print("MUENCHEN LIVE V8")
 print(f"Zeitraum: {heute} bis {ende}")
 
 
@@ -32,7 +36,9 @@ class TextParser(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
-            self.ignorieren = max(0, self.ignorieren - 1)
+            self.ignorieren = max(
+                0, self.ignorieren - 1
+            )
 
     def handle_data(self, data):
         if self.ignorieren:
@@ -96,12 +102,49 @@ def datum_erkennen(text):
     return None
 
 
+def titel_gueltig(titel):
+
+    titel = titel.strip()
+
+    if len(titel) < 3:
+        return False
+
+    if titel.startswith("+"):
+        return False
+
+    if re.match(
+        r"^(support|special guest|special guests|"
+        r"opening act|vorband)\b",
+        titel,
+        re.IGNORECASE
+    ):
+        return False
+
+    if titel.casefold() in (
+        "info", "tickets", "heute", "morgen",
+        "event", "konzert", "kontakt", "newsletter"
+    ):
+        return False
+
+    return True
+
+
 def hinzufuegen(
     datum, titel, ort, uhrzeit="", kategorie=""
 ):
 
-    if not datum or not titel:
+    titel = titel.strip()
+
+    if not datum or not titel_gueltig(titel):
         return
+
+    if uhrzeit:
+        try:
+            uhrzeit = datetime.strptime(
+                uhrzeit, "%H:%M"
+            ).strftime("%H:%M")
+        except ValueError:
+            uhrzeit = ""
 
     eintrag = {
         "datum": datum.isoformat(),
@@ -117,6 +160,7 @@ def hinzufuegen(
             alt["datum"] == eintrag["datum"]
             and alt["titel"].casefold() == titel.casefold()
             and alt["ort"] == ort
+            and alt["uhrzeit"] == uhrzeit
         ):
             return
 
@@ -158,6 +202,11 @@ def import_export(texte):
 
 def muffatwerk(texte):
 
+    kategorien = (
+        "Konzert", "Party", "Poetry Slam",
+        "Theater", "Lesung", "Kabarett"
+    )
+
     for i, text in enumerate(texte):
 
         if not text.startswith("Ort:"):
@@ -169,6 +218,9 @@ def muffatwerk(texte):
             continue
 
         titel = texte[i - 1]
+
+        if not titel_gueltig(titel):
+            continue
 
         ort = re.split(
             r"[–—-]\s*(?:Mo|Di|Mi|Do|Fr|Sa|So)",
@@ -191,10 +243,7 @@ def muffatwerk(texte):
 
         for vorher in texte[max(0, i - 4):i]:
 
-            if vorher in (
-                "Konzert", "Party", "Poetry Slam",
-                "Theater", "Lesung", "Kabarett"
-            ):
+            if vorher in kategorien:
                 kategorie = vorher
 
         hinzufuegen(
@@ -222,14 +271,17 @@ for ort, url in QUELLEN.items():
         elif ort == "Muffatwerk":
             muffatwerk(texte)
 
-        print(
-            "Neue Veranstaltungen:",
-            len(veranstaltungen) - vorher
-        )
+        anzahl = len(veranstaltungen) - vorher
+
+        print("Neue Veranstaltungen:", anzahl)
+
+        if anzahl == 0:
+            fehler_quellen.append(ort)
 
     except Exception as fehler:
 
         print("FEHLER:", fehler)
+        fehler_quellen.append(ort)
 
 
 veranstaltungen.sort(
@@ -272,5 +324,36 @@ print(json.dumps(
 ))
 
 print()
-print("TEST ABGESCHLOSSEN")
-print("Bestehende konzerte.json bleibt unveraendert.")
+
+if fehler_quellen:
+
+    print("WARNUNG: Quellen unvollstaendig.")
+    print("Betroffene Quellen:", fehler_quellen)
+    print("Bestehende Konzertdatei bleibt erhalten.")
+
+elif not veranstaltungen:
+
+    print("Keine Veranstaltungen gefunden.")
+    print("Bestehende Konzertdatei bleibt erhalten.")
+
+else:
+
+    temp_datei = DATEI.with_suffix(".tmp")
+
+    temp_datei.write_text(
+        json.dumps(
+            veranstaltungen,
+            ensure_ascii=False,
+            indent=2
+        ) + "\n",
+        encoding="utf-8"
+    )
+
+    temp_datei.replace(DATEI)
+
+    print("KONZERTDATEI ERFOLGREICH AKTUALISIERT")
+    print("Gespeicherte Veranstaltungen:",
+          len(veranstaltungen))
+
+print()
+print("MUENCHEN LIVE V8 ABGESCHLOSSEN")
