@@ -67,6 +67,58 @@ class LinkParser(HTMLParser):
         super().__init__()
         self.links = []
         self.aktuell = None
+        self.gesehene_urls = set()
+
+    def handle_starttag(self, tag, attrs):
+
+        if tag == "a" and self.aktuell is None:
+
+            attrs = dict(attrs)
+
+            href = attrs.get("href", "")
+
+            if not href:
+                return
+
+            url = urljoin(BASIS, href)
+
+            self.aktuell = {
+                "url": url,
+                "text": []
+            }
+
+    def handle_data(self, data):
+
+        if self.aktuell is not None:
+            self.aktuell["text"].append(data)
+
+    def handle_endtag(self, tag):
+
+        if tag == "a" and self.aktuell is not None:
+
+            titel = " ".join(
+                " ".join(self.aktuell["text"]).split()
+            )
+
+            url = self.aktuell["url"]
+
+            # Nur echte Münchner Veranstaltungsseiten
+            if (
+                "muenchen.de/veranstaltungen/" in url
+                and titel
+            ):
+
+                pfad = url.split("?")[0].rstrip("/")
+
+                # Kategorieübersichten ausschließen
+                if pfad.count("/") >= 4:
+
+                    if url not in self.gesehene_urls:
+
+                        self.links.append((titel, url))
+                        self.gesehene_urls.add(url)
+
+            self.aktuell = None
 
     def handle_starttag(self, tag, attrs):
 
