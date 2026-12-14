@@ -13,13 +13,20 @@ QUELLEN = {
 
 DATEI = Path("konzerte.json")
 
-heute = datetime.now(ZoneInfo("Europe/Berlin")).date()
+jetzt = datetime.now(ZoneInfo("Europe/Berlin"))
+heute = jetzt.date()
 ende = heute + timedelta(days=30)
+
+MONATE = [
+    "JAN", "FEB", "MAR", "APR",
+    "MAI", "JUN", "JUL", "AUG",
+    "SEP", "OKT", "NOV", "DEZ"
+]
 
 veranstaltungen = []
 fehler_quellen = []
 
-print("MUENCHEN LIVE V8")
+print("MUENCHEN LIVE V9")
 print(f"Zeitraum: {heute} bis {ende}")
 
 
@@ -255,6 +262,53 @@ def muffatwerk(texte):
         )
 
 
+def display_text(text):
+
+    ersetzungen = {
+        "ä": "ae",
+        "ö": "oe",
+        "ü": "ue",
+        "Ä": "Ae",
+        "Ö": "Oe",
+        "Ü": "Ue",
+        "ß": "ss",
+        "–": "-",
+        "—": "-"
+    }
+
+    for alt, neu in ersetzungen.items():
+        text = text.replace(alt, neu)
+
+    return text
+
+
+def display_format(event):
+
+    datum = date.fromisoformat(event["datum"])
+
+    datum_text = (
+        f"{datum.day:02d} "
+        f"{MONATE[datum.month - 1]}"
+    )
+
+    if event["uhrzeit"]:
+        datum_text += " | " + event["uhrzeit"]
+    else:
+        datum_text += " | Zeit offen"
+
+    return {
+        "datum": datum_text,
+        "kuenstler": display_text(event["titel"]),
+        "location": display_text(event["ort"]),
+        "genre": display_text(
+            event["kategorie"] or "LIVE EVENT"
+        ).upper(),
+        "info1": "Aktuelle Veranstaltung",
+        "info2": "Details beim Veranstalter",
+        "preis": "Unbekannt"
+    }
+
+
 for ort, url in QUELLEN.items():
 
     print()
@@ -311,14 +365,24 @@ for event in veranstaltungen:
         event["kategorie"]
     )
 
-print()
-print("Veranstaltungen insgesamt:", len(veranstaltungen))
+
+display_daten = {
+    "projekt": "MUENCHEN LIVE",
+    "demo": False,
+    "aktualisiert": jetzt.isoformat(
+        timespec="seconds"
+    ),
+    "konzerte": [
+        display_format(event)
+        for event in veranstaltungen
+    ]
+}
 
 print()
-print("JSON-VORSCHAU")
+print("DISPLAY JSON VORSCHAU")
 
 print(json.dumps(
-    veranstaltungen,
+    display_daten,
     ensure_ascii=False,
     indent=2
 ))
@@ -342,7 +406,7 @@ else:
 
     temp_datei.write_text(
         json.dumps(
-            veranstaltungen,
+            display_daten,
             ensure_ascii=False,
             indent=2
         ) + "\n",
@@ -354,6 +418,7 @@ else:
     print("KONZERTDATEI ERFOLGREICH AKTUALISIERT")
     print("Gespeicherte Veranstaltungen:",
           len(veranstaltungen))
+    print("DISPLAY-FORMAT V9")
 
 print()
-print("MUENCHEN LIVE V8 ABGESCHLOSSEN")
+print("MUENCHEN LIVE V9 ABGESCHLOSSEN")
