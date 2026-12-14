@@ -501,6 +501,13 @@ def suchen(suchbegriff, kategorie=None):
 
     parser = LinkParser()
     parser.feed(html)
+        print("\n--- ERKANNTE VERANSTALTUNGSLINKS ---")
+
+    for titel, link in parser.links:
+        if "/veranstaltungen/" in urlparse(link).path:
+            print(titel, "|", link)
+
+    print("--- ENDE LINKS ---\n")
     print("GEFUNDENE LINKS:", len(parser.links))
 
     kandidaten = [
