@@ -1,0 +1,20 @@
+name: Muenchen Live V15.6 testen
+
+on:
+  workflow_dispatch:
+
+jobs:
+  recherche:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Highlight-Recherche V15.6
+        run: python konzert_recherche_v15_6.py
