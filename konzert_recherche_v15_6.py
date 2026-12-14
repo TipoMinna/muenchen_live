@@ -255,92 +255,44 @@ GENRE_BEGRIFFE = {
         treffer.append("Pop")
 
 def genre_erkennen(titel, beschreibung):
-
-    text = normalisieren(
-        titel + " " + beschreibung
-    )
-
+    text = normalisieren(titel + " " + beschreibung)
     treffer = []
 
-    GENRE_BEGRIFFE = {
-
-        "Ballett": [
-            "ballett", "ballet"
-        ],
-
-        "Jazz": [
-            "jazz", "swing", "big band", "bebop"
-        ],
-
+    genre_begriffe = {
+        "Ballett": ["ballett", "ballet"],
+        "Jazz": ["jazz", "swing", "big band", "bebop"],
         "Klassik": [
-            "klassik", "klassische musik",
-            "orchester", "sinfonie",
-            "kammermusik", "mozart",
+            "klassik", "klassische musik", "orchester",
+            "sinfonie", "kammermusik", "mozart",
             "beethoven", "adventsmusik"
         ],
-
-        "Blues": [
-            "blues"
-        ],
-
-        "Soul": [
-            "soul"
-        ],
-
-        "Funk": [
-            "funk"
-        ],
-
-        "Indie": [
-            "indie", "independent"
-        ],
-
-        "Alternative": [
-            "alternative"
-        ],
-
-        "Weltmusik": [
-            "weltmusik", "world music"
-        ],
-
-        "Rock": [
-            "rock", "hard rock"
-        ],
-
-        "Singer-Songwriter": [
-            "singer-songwriter", "songwriter"
-        ],
-
-"Pop": [
-    "pop", "popmusik"
-]
-        ]
+        "Blues": ["blues"],
+        "Soul": ["soul"],
+        "Funk": ["funk"],
+        "Indie": ["indie", "independent"],
+        "Alternative": ["alternative"],
+        "Weltmusik": ["weltmusik", "world music"],
+        "Rock": ["rock", "hard rock"],
+        "Singer-Songwriter": ["singer-songwriter", "songwriter"],
+        "Pop": ["pop", "popmusik"]
     }
 
-    for genre, begriffe in GENRE_BEGRIFFE.items():
-
+    for genre, begriffe in genre_begriffe.items():
         if genre not in MUSIK:
             continue
 
-        if any(
-            wort_finden(text, wort)
-            for wort in begriffe
-        ):
-
+        if any(wort_finden(text, wort) for wort in begriffe):
             treffer.append(genre)
 
     if "night of the proms" in text:
-
         for genre in ["Klassik", "Pop"]:
-
             if genre in MUSIK and genre not in treffer:
                 treffer.append(genre)
-# Bekannte Künstler gezielt zuordnen
 
-if "pur" in text.split():
+    if "pur" in text.split():
+        if "Pop" in MUSIK and "Pop" not in treffer:
+            treffer.append("Pop")
 
-    if "Pop" in MUSIK and "Pop" not in treffer:
-        treffer.append("Pop")
     return treffer
 
 
