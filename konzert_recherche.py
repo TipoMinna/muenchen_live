@@ -486,3 +486,51 @@ else:
 
 print()
 print("MUENCHEN LIVE V10 ABGESCHLOSSEN")
+
+
+print()
+print("=" * 50)
+print("MUENCHEN LIVE V11 - JAZZ QUELLENTEST")
+print("=" * 50)
+
+JAZZ_QUELLEN = {
+    "Unterfahrt": "https://www.unterfahrt.de/",
+    "Jazzbar Vogler": "https://www.jazzbar-vogler.com/",
+    "Bayerischer Hof": "https://www.bayerischerhof.de/",
+    "Mr. B's": "https://www.mrbs.de/",
+    "Bar Gabanyi": "https://www.bar-gabanyi.de/"
+}
+
+for name, url in JAZZ_QUELLEN.items():
+
+    print()
+    print("RECHERCHE:", name)
+
+    try:
+        texte = lade_webseite(url)
+
+        print("Webseite erreichbar")
+        print("Textabschnitte:", len(texte))
+        print("TEXTVORSCHAU:")
+
+        for text in texte[:150]:
+            print(text)
+
+        print("DATUMSTREFFER:")
+
+        for i, text in enumerate(texte):
+
+            if datum_erkennen(text):
+
+                for zeile in texte[
+                    max(0, i - 4):i + 8
+                ]:
+                    print(zeile)
+
+                print("---")
+
+    except Exception as fehler:
+        print("FEHLER:", fehler)
+
+print()
+print("V11 JAZZ QUELLENTEST ABGESCHLOSSEN")
