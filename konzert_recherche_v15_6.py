@@ -449,7 +449,7 @@ def suchen(suchbegriff, kategorie=None):
 
     parser = LinkParser()
     parser.feed(html)
-
+print("GEFUNDENE LINKS:", len(parser.links))
     neue = 0
 
     for titel, link in parser.links:
