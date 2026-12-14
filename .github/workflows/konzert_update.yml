@@ -1,15 +1,19 @@
-name: Muenchen Live Konzert-Update
+name: MUENCHEN LIVE V15
 
 on:
-  workflow_dispatch:
   schedule:
     - cron: '0 6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: muenchen-live-update
+  cancel-in-progress: false
+
 jobs:
-  konzert-update:
+  update:
     runs-on: ubuntu-latest
 
     steps:
@@ -21,17 +25,21 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Konzertrecherche starten
-        run: python konzert_recherche.py
+      - name: Highlight-Recherche V15
+        run: python konzert_recherche_v15_10.py
 
-      - name: Konzertdatei veroeffentlichen
+      - name: JSON validieren
+        run: python -m json.tool konzerte_v15_test.json
+
+      - name: Display-Daten aktualisieren
+        run: cp konzerte_v15_test.json konzerte.json
+
+      - name: Ergebnisse veroeffentlichen
         run: |
-          git config user.name "Muenchen Live Bot"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add konzerte.json
-          if git diff --cached --quiet; then
-            echo "Keine Aenderungen vorhanden."
-          else
-            git commit -m "Automatisches Konzert-Update"
+          if ! git diff --cached --quiet; then
+            git commit -m "MUENCHEN LIVE V15 Update"
             git push
           fi
