@@ -24,7 +24,32 @@ VERANSTALTUNGSORTE = [
     "Nationaltheater",
     "Unterfahrt"
 ]
+from urllib.request import Request, urlopen
 
+QUELLEN = {
+    "Import Export": "https://import-export.cc/",
+    "Milla Club": "https://www.milla-club.de/",
+    "Muffathalle und Ampere": "https://www.muffatwerk.de/"
+}
+
+def online_recherche():
+    print("\nONLINE-RECHERCHE")
+
+    for name, url in QUELLEN.items():
+        try:
+            request = Request(
+                url,
+                headers={"User-Agent": "Mozilla/5.0"}
+            )
+
+            with urlopen(request, timeout=30) as response:
+                html = response.read()
+
+            print(f"{name}: Erreichbar")
+            print(f"Geladene Daten: {len(html)} Bytes")
+
+        except Exception as fehler:
+            print(f"{name}: Fehler - {fehler}")
 def main():
     heute = datetime.now(ZoneInfo("Europe/Berlin")).date()
     ende = heute + timedelta(days=30)
@@ -44,6 +69,7 @@ def main():
 
     print("Vorhandene Konzertdatei erfolgreich gelesen.")
     print("Vorbereitung abgeschlossen.")
+        online_recherche()
 
 if __name__ == "__main__":
     main()
