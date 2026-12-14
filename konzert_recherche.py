@@ -1,136 +1,111 @@
-import json
 import re
+import urllib.request
+from html.parser import HTMLParser
 from datetime import datetime, timedelta
-from pathlib import Path
 from zoneinfo import ZoneInfo
-from urllib.request import Request, urlopen
-from html import unescape
 
 QUELLEN = {
     "Import Export": "https://import-export.cc/",
     "Muffatwerk": "https://www.muffatwerk.de/"
 }
 
-HEUTE = datetime.now(ZoneInfo("Europe/Berlin")).date()
-ENDE = HEUTE + timedelta(days=30)
+heute = datetime.now(ZoneInfo("Europe/Berlin")).date()
+ende = heute + timedelta(days=30)
+
+print("MUENCHEN LIVE V6")
+print("HTML-Veranstaltungsrecherche")
+print(f"Zeitraum: {heute} bis {ende}")
 
 
-def finde_events(objekt):
-    if isinstance(objekt, list):
-        for eintrag in objekt:
-            yield from finde_events(eintrag)
+class TextParser(HTMLParser):
 
-    elif isinstance(objekt, dict):
-        typ = objekt.get("@type", [])
-        if isinstance(typ, str):
-            typ = [typ]
+    def __init__(self):
+        super().__init__()
+        self.texte = []
+        self.ignorieren = 0
 
-        if any(t.endswith("Event") for t in typ):
-            yield objekt
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.ignorieren += 1
 
-        for wert in objekt.values():
-            if isinstance(wert, (dict, list)):
-                yield from finde_events(wert)
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.ignorieren = max(0, self.ignorieren - 1)
+
+    def handle_data(self, data):
+        if self.ignorieren:
+            return
+
+        text = " ".join(data.split())
+
+        if text:
+            self.texte.append(text)
 
 
-def online_recherche():
-    ergebnisse = []
-    gesehen = set()
+for ort, url in QUELLEN.items():
 
-    for name, url in QUELLEN.items():
-        print(f"\nRECHERCHE: {name}")
+    print()
+    print("=" * 50)
+    print("RECHERCHE:", ort)
+    print("=" * 50)
 
-        try:
-            request = Request(
-                url,
-                headers={"User-Agent": "Mozilla/5.0"}
+    try:
+        anfrage = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0"
+            }
+        )
+
+        with urllib.request.urlopen(
+            anfrage, timeout=30
+        ) as antwort:
+            html = antwort.read().decode(
+                "utf-8", errors="ignore"
             )
 
-            with urlopen(request, timeout=30) as response:
-                html = response.read().decode(
-                    "utf-8", errors="replace"
-                )
+        parser = TextParser()
+        parser.feed(html)
 
-            print(f"Webseite geladen: {len(html)} Zeichen")
+        texte = parser.texte
 
-            bloecke = re.findall(
-                r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
-                html,
-                re.DOTALL | re.IGNORECASE
-            )
+        print("Webseite geladen:", len(html))
+        print("Textabschnitte:", len(texte))
 
-            print(f"Strukturierte Datenbloecke: {len(bloecke)}")
+        muster = (
+            r"\b\d{1,2}\s*\.\s*\d{1,2}"
+            r"(?:\s*\.\s*\d{2,4})?"
+            r"|\b\d{4}-\d{2}-\d{2}\b"
+            r"|\b\d{1,2}\.?\s*"
+            r"(?:Dezember|Januar|December|January|Dez|Jan)\b"
+        )
 
-            anzahl = 0
+        treffer = 0
 
-            for block in bloecke:
-                try:
-                    daten = json.loads(block)
-                except json.JSONDecodeError:
-                    continue
+        for i, text in enumerate(texte):
 
-                for event in finde_events(daten):
-                    titel = event.get("name", "")
-                    start = event.get("startDate", "")
+            if re.search(muster, text, re.IGNORECASE):
 
-                    if not titel or not start:
-                        continue
+                treffer += 1
 
-                    try:
-                        datum = datetime.fromisoformat(
-                            start.replace("Z", "+00:00")
-                        ).date()
-                    except (ValueError, AttributeError):
-                        continue
+                print()
+                print("DATUMSTREFFER", treffer)
 
-                    if not HEUTE <= datum <= ENDE:
-                        continue
+                start = max(0, i - 3)
+                stopp = min(len(texte), i + 7)
 
-                    schluessel = (titel, start, name)
+                for zeile in texte[start:stopp]:
+                    print(zeile[:250])
 
-                    if schluessel in gesehen:
-                        continue
+                if treffer >= 30:
+                    break
 
-                    gesehen.add(schluessel)
+        print()
+        print("Datumstreffer:", treffer)
 
-                    ergebnisse.append({
-                        "titel": unescape(titel),
-                        "datum": start,
-                        "ort": name,
-                        "link": event.get("url", url)
-                    })
+    except Exception as fehler:
+        print("FEHLER:", fehler)
 
-                    anzahl += 1
-                    print(f"{datum}: {titel}")
-
-            print(f"Gefundene Veranstaltungen: {anzahl}")
-
-        except Exception as fehler:
-            print(f"Fehler: {fehler}")
-
-    return ergebnisse
-
-
-def main():
-    print("MUENCHEN LIVE V5")
-    print(f"Zeitraum: {HEUTE} bis {ENDE}")
-
-    ergebnisse = online_recherche()
-
-    ergebnisse.sort(key=lambda e: e["datum"])
-
-    print("\nRECHERCHEERGEBNIS")
-    print(f"Veranstaltungen insgesamt: {len(ergebnisse)}")
-
-    print(json.dumps(
-        ergebnisse,
-        ensure_ascii=False,
-        indent=2
-    ))
-
-    print("\nTest abgeschlossen.")
-    print("Bestehende Konzertdatei bleibt unveraendert.")
-
-
-if __name__ == "__main__":
-    main()
+print()
+print("TEST ABGESCHLOSSEN")
+print("konzerte.json bleibt unveraendert.")
