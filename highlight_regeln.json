@@ -1,0 +1,75 @@
+{
+  "projekt": "MUENCHEN LIVE V15",
+  "vorschau_tage": 7,
+  "max_highlights": 10,
+  "mindest_punktzahl": 30,
+
+  "musikrichtungen": {
+    "Ballett": 50,
+    "Jazz": 40,
+    "Klassik": 40,
+    "Blues": 35,
+    "Soul": 35,
+    "Funk": 35,
+    "Indie": 30,
+    "Alternative": 30,
+    "Weltmusik": 30,
+    "Rock": 25,
+    "Singer-Songwriter": 25,
+    "Pop": 15
+  },
+
+  "ausschlussbegriffe": [
+    "Hip-Hop",
+    "Hip Hop",
+    "Rap",
+    "Heavy Metal",
+    "Metalcore",
+    "Techno",
+    "Electronic",
+    "Elektro",
+    "Experimentelle Musik",
+    "Experimental",
+    "Oper",
+    "Kinderballett",
+    "Kinderkonzert",
+    "Workshop",
+    "Poetry Slam",
+    "Kabarett",
+    "Comedy",
+    "Lesung",
+    "Ausstellung",
+    "DJ-Set",
+    "Clubparty"
+  ],
+
+  "highlight_bonus": {
+    "redaktionelle_empfehlung": 30,
+    "international_bekannter_kuenstler": 25,
+    "premiere": 20,
+    "gastspiel": 20,
+    "besonderes_konzertprogramm": 15
+  },
+
+  "bevorzugte_kuenstler": [],
+
+  "bevorzugte_veranstaltungsorte": [
+    "Nationaltheater",
+    "Prinzregententheater",
+    "Isarphilharmonie",
+    "Herkulessaal",
+    "Unterfahrt"
+  ],
+
+  "veranstaltungsort_bonus": 10,
+
+  "filter": {
+    "ausverkauft_ausschliessen": true,
+    "abgesagt_ausschliessen": true,
+    "duplikate_entfernen": true,
+    "wiederholungen_zusammenfassen": true,
+    "kinderveranstaltungen_ausschliessen": true
+  },
+
+  "sortierung": "chronologisch"
+}
