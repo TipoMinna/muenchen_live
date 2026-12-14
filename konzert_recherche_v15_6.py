@@ -317,9 +317,65 @@ GENRE_BEGRIFFE = {
 
 def genre_erkennen(titel, beschreibung):
 
-    text = titel + " " + beschreibung
+    text = normalisieren(
+        titel + " " + beschreibung
+    )
 
     treffer = []
+
+    GENRE_BEGRIFFE = {
+
+        "Ballett": [
+            "ballett", "ballet"
+        ],
+
+        "Jazz": [
+            "jazz", "swing", "big band", "bebop"
+        ],
+
+        "Klassik": [
+            "klassik", "klassische musik",
+            "orchester", "sinfonie",
+            "kammermusik", "mozart",
+            "beethoven", "adventsmusik"
+        ],
+
+        "Blues": [
+            "blues"
+        ],
+
+        "Soul": [
+            "soul"
+        ],
+
+        "Funk": [
+            "funk"
+        ],
+
+        "Indie": [
+            "indie", "independent"
+        ],
+
+        "Alternative": [
+            "alternative"
+        ],
+
+        "Weltmusik": [
+            "weltmusik", "world music"
+        ],
+
+        "Rock": [
+            "rock", "hard rock"
+        ],
+
+        "Singer-Songwriter": [
+            "singer-songwriter", "songwriter"
+        ],
+
+        "Pop": [
+            "pop", "popmusik", "pur"
+        ]
+    }
 
     for genre, begriffe in GENRE_BEGRIFFE.items():
 
@@ -332,6 +388,13 @@ def genre_erkennen(titel, beschreibung):
         ):
 
             treffer.append(genre)
+
+    if "night of the proms" in text:
+
+        for genre in ["Klassik", "Pop"]:
+
+            if genre in MUSIK and genre not in treffer:
+                treffer.append(genre)
 
     return treffer
 
