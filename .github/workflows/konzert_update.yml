@@ -1,0 +1,24 @@
+name: Muenchen Live Konzert-Update
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  konzert-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Konzertdaten pruefen
+        run: |
+          echo "MUENCHEN LIVE V4"
+          echo "Konzert-Radar gestartet"
+          python3 -m json.tool konzerte.json
+          echo "Test erfolgreich"
