@@ -258,24 +258,24 @@ def genre_erkennen(titel, beschreibung):
     text = normalisieren(titel + " " + beschreibung)
     treffer = []
 
-    genre_begriffe = {
-        "Ballett": ["ballett", "ballet"],
-        "Jazz": ["jazz", "swing", "big band", "bebop"],
-        "Klassik": [
-            "klassik", "klassische musik", "orchester",
-            "sinfonie", "kammermusik", "mozart",
-            "beethoven", "adventsmusik"
-        ],
-        "Blues": ["blues"],
-        "Soul": ["soul"],
-        "Funk": ["funk"],
-        "Indie": ["indie", "independent"],
-        "Alternative": ["alternative"],
-        "Weltmusik": ["weltmusik", "world music"],
-        "Rock": ["rock", "hard rock"],
-        "Singer-Songwriter": ["singer-songwriter", "songwriter"],
-        "Pop": ["pop", "popmusik"]
-    }
+GENRE_BEGRIFFE = {
+    "Ballett": ["ballett", "ballet"],
+    "Jazz": ["jazz", "swing", "big band", "bebop"],
+    "Klassik": [
+        "klassik", "klassische musik", "orchester",
+        "sinfonie", "kammermusik", "mozart",
+        "beethoven", "adventsmusik"
+    ],
+    "Blues": ["blues"],
+    "Soul": ["soul"],
+    "Funk": ["funk"],
+    "Indie": ["indie", "independent"],
+    "Alternative": ["alternative"],
+    "Weltmusik": ["weltmusik", "world music"],
+    "Rock": ["rock", "hard rock"],
+    "Singer-Songwriter": ["singer-songwriter", "songwriter"],
+    "Pop": ["pop", "popmusik"]
+}
 
     for genre, begriffe in genre_begriffe.items():
         if genre not in MUSIK:
