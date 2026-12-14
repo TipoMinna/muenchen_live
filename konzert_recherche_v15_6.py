@@ -502,6 +502,15 @@ def suchen(suchbegriff, kategorie=None):
     parser = LinkParser()
     parser.feed(html)
     print("GEFUNDENE LINKS:", len(parser.links))
+        print("DETAILSEITEN-KANDIDATEN:", sum(
+        1 for titel, link in parser.links
+        if "/veranstaltungen/" in urlparse(link).path
+    ))
+
+    print("BEREITS BEKANNT:", sum(
+        1 for titel, link in parser.links
+        if link in detailseiten
+    ))
     neue = 0
 
     for titel, link in parser.links:
