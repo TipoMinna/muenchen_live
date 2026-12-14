@@ -16,9 +16,10 @@ jobs:
       - name: Repository laden
         uses: actions/checkout@v4
 
-      - name: Konzertdaten pruefen
-        run: |
-          echo "MUENCHEN LIVE V4"
-          echo "Konzert-Radar gestartet"
-          python3 -m json.tool konzerte.json
-          echo "Test erfolgreich"
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Konzertrecherche starten
+        run: python konzert_recherche.py
