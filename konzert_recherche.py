@@ -9,7 +9,6 @@ from zoneinfo import ZoneInfo
 QUELLEN = {
     "Import Export": "https://import-export.cc/",
     "Muffatwerk": "https://www.muffatwerk.de/",
-    "Rote Sonne": "https://rote-sonne.com/",
     "Unterfahrt": "https://www.unterfahrt.de/",
     "Feierwerk": "https://www.feierwerk.de/konzert-kulturprogramm/kkp"
 }
@@ -29,8 +28,9 @@ MONATE = [
 veranstaltungen = []
 fehler_quellen = []
 
-print("MUENCHEN LIVE V13")
-print(f"Zeitraum: {heute} bis {ende}")
+print("MUENCHEN LIVE V14")
+print(f"Quellenpruefung: {heute} bis {ende}")
+print(f"Display: {heute} bis {heute + timedelta(days=6)}")
 
 
 class TextParser(HTMLParser):
@@ -486,6 +486,43 @@ for ort, url in QUELLEN.items():
         fehler_quellen.append(ort)
 
 
+# Persoenliche Auswahl: heute und die folgenden sechs Tage.
+AUSGESCHLOSSEN = re.compile(
+    r"\b(?:hip[\s-]*hop|rap|rapper|metal\w*|metalcore|techno|"
+    r"electronic\w*|elektronisch\w*|experimental\w*|experimentell\w*|"
+    r"avant[\s-]*garde|club|party|partys|parties|workshop\w*|"
+    r"ausstellung\w*|theater|poetry\s+slam|lesung\w*|kabarett|oper|opera)\b", re.I
+)
+BEVORZUGT = re.compile(
+    r"\b(?:jazz|blues|soul|funk|indie|alternative|rock|weltmusik|"
+    r"world\s+music|klassik|classical|singer[\s-]*songwriter|ballett|ballet)\b", re.I
+)
+BESONDERS = re.compile(
+    r"\b(?:premiere|gastspiel|jubilaeum|jubiläum|international\w*|"
+    r"preisgekrönt\w*|award[\s-]*winning|special\s+concert)\b", re.I
+)
+
+def highlight_punkte(event):
+    genre = event["kategorie"]
+    text = " ".join((genre, event["titel"], event["beschreibung"]))
+    if AUSGESCHLOSSEN.search(text):
+        return None
+    if not (BEVORZUGT.search(text) or genre.casefold() == "konzert"):
+        return None
+    return (3 if BEVORZUGT.search(genre) else 0) + (2 if BESONDERS.search(text) else 0) + (1 if event["beschreibung"] else 0)
+
+kandidaten = []
+for event in veranstaltungen:
+    if not heute <= date.fromisoformat(event["datum"]) < heute + timedelta(days=7):
+        continue
+    punkte = highlight_punkte(event)
+    if punkte is not None:
+        kandidaten.append((punkte, event))
+
+kandidaten.sort(key=lambda x: (-x[0], x[1]["datum"], x[1]["uhrzeit"] or "99:99", x[1]["titel"]))
+veranstaltungen = [event for _, event in kandidaten[:10]]
+print("HIGHLIGHTS FUER 7 TAGE:", len(veranstaltungen))
+
 veranstaltungen.sort(
     key=lambda x: (
         x["datum"],
@@ -543,11 +580,6 @@ if fehler_quellen:
     print("Betroffene Quellen:", fehler_quellen)
     print("Bestehende Konzertdatei bleibt erhalten.")
 
-elif not veranstaltungen:
-
-    print("Keine Veranstaltungen gefunden.")
-    print("Bestehende Konzertdatei bleibt erhalten.")
-
 else:
 
     temp_datei = DATEI.with_suffix(".tmp")
@@ -566,7 +598,7 @@ else:
     print("KONZERTDATEI ERFOLGREICH AKTUALISIERT")
     print("Gespeicherte Veranstaltungen:",
           len(veranstaltungen))
-    print("DISPLAY-FORMAT V13")
+    print("DISPLAY-FORMAT V14")
 
 print()
-print("MUENCHEN LIVE V13 ABGESCHLOSSEN")
+print("MUENCHEN LIVE V14 ABGESCHLOSSEN")
