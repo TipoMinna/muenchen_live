@@ -3,10 +3,15 @@ import urllib.parse
 from html.parser import HTMLParser
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
+from urllib.parse import urljoin, urlparse
 
-BASIS = "https://www.muenchen.de/veranstaltungen/event"
+BASIS = "https://www.muenchen.de"
+SUCHE = BASIS + "/veranstaltungen/event"
 
-heute = datetime.now(ZoneInfo("Europe/Berlin")).date()
+heute = datetime.now(
+    ZoneInfo("Europe/Berlin")
+).date()
+
 ende = heute + timedelta(days=6)
 
 
@@ -15,33 +20,43 @@ class LinkParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
-        self.href = None
-        self.text = []
+        self.aktuell = None
 
     def handle_starttag(self, tag, attrs):
+
         if tag == "a":
-            self.href = dict(attrs).get("href")
-            self.text = []
+
+            attrs = dict(attrs)
+
+            self.aktuell = {
+                "url": attrs.get("href", ""),
+                "text": []
+            }
 
     def handle_data(self, data):
-        if self.href:
-            self.text.append(data)
+
+        if self.aktuell:
+            self.aktuell["text"].append(data)
 
     def handle_endtag(self, tag):
-        if tag == "a" and self.href:
-            titel = " ".join(
-                " ".join(self.text).split()
+
+        if tag == "a" and self.aktuell:
+
+            text = " ".join(
+                " ".join(
+                    self.aktuell["text"]
+                ).split()
             )
 
-            url = urllib.parse.urljoin(
-                BASIS, self.href
+            url = urljoin(
+                BASIS,
+                self.aktuell["url"]
             )
 
-            if titel:
-                self.links.append((titel, url))
+            if text and url:
+                self.links.append((text, url))
 
-            self.href = None
-            self.text = []
+            self.aktuell = None
 
 
 parameter = {
@@ -54,46 +69,86 @@ parameter = {
     "field_subevent_tags_target_id": ""
 }
 
-url = BASIS + "?" + urllib.parse.urlencode(parameter)
+url = SUCHE + "?" + urllib.parse.urlencode(parameter)
 
 print("MUENCHEN LIVE V15.3")
-print("QUELLENTEST VERANSTALTUNGSDETAILS")
+print("QUELLENTEST VERANSTALTUNGSDETAILS V2")
 print("Zeitraum:", heute, "bis", ende)
 
 anfrage = urllib.request.Request(
     url,
-    headers={"User-Agent": "Mozilla/5.0"}
+    headers={
+        "User-Agent": "Mozilla/5.0"
+    }
 )
 
 with urllib.request.urlopen(
-    anfrage, timeout=30
+    anfrage,
+    timeout=30
 ) as antwort:
 
     print("HTTP STATUS:", antwort.status)
 
     html = antwort.read().decode(
-        "utf-8", errors="ignore"
+        "utf-8",
+        errors="ignore"
     )
 
 parser = LinkParser()
 parser.feed(html)
 
-print()
-print("GEFUNDENE LINKS")
-print("=" * 50)
-
+detail_links = []
 gesehen = set()
 
 for titel, link in parser.links:
 
-    if (titel, link) in gesehen:
+    pfad = urlparse(link).path.rstrip("/")
+
+    # Nur mögliche Veranstaltungsdetailseiten
+    if "/veranstaltungen/" not in pfad:
         continue
 
-    gesehen.add((titel, link))
+    # Allgemeine Übersichtsseiten ausschließen
+    if pfad in (
+        "/veranstaltungen",
+        "/veranstaltungen/event"
+    ):
+        continue
 
-    print(titel)
-    print(link)
+    schluessel = (titel.casefold(), link)
+
+    if schluessel in gesehen:
+        continue
+
+    gesehen.add(schluessel)
+
+    detail_links.append((titel, link))
+
+
+print()
+print("=" * 55)
+print("GEFUNDENE VERANSTALTUNGS-DETAILKANDIDATEN")
+print("=" * 55)
+
+for titel, link in detail_links[:20]:
+
     print()
+    print("TITEL:", titel)
+    print("URL:", link)
 
-print("ANZAHL LINKS:", len(gesehen))
-print("QUELLENTEST ABGESCHLOSSEN")
+print()
+print("=" * 55)
+print("ERGEBNIS")
+print("=" * 55)
+
+print("Alle Links:", len(parser.links))
+print("Detailkandidaten:", len(detail_links))
+
+if not detail_links:
+
+    print()
+    print("KEINE SEPARATEN DETAILLINKS GEFUNDEN")
+    print("Die Trefferkarten muessen direkt untersucht werden.")
+
+print()
+print("QUELLENTEST V2 ABGESCHLOSSEN")
