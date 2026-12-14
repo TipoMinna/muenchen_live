@@ -1,0 +1,29 @@
+name: MUENCHEN LIVE V15.10 TEST
+
+on:
+  workflow_dispatch:
+
+jobs:
+  recherche:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Display-Integration V15.10
+        run: python konzert_recherche_v15_10.py
+
+      - name: JSON-Datei validieren
+        run: python -m json.tool konzerte_v15_test.json
+
+      - name: JSON-Testdatei bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: MUENCHEN-LIVE-V15-TEST
+          path: konzerte_v15_test.json
