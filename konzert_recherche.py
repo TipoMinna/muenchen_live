@@ -8,13 +8,10 @@ from zoneinfo import ZoneInfo
 
 QUELLEN = {
     "Import Export": "https://import-export.cc/",
-    "Muffatwerk": "https://www.muffatwerk.de/"
+    "Muffatwerk": "https://www.muffatwerk.de/",
+    "Rote Sonne": "https://rote-sonne.com/"
 }
-TEST_QUELLEN = {
-    "Rote Sonne": "https://rote-sonne.com/",
-    "Unterfahrt": "https://www.unterfahrt.de/",
-    "Jazzbar Vogler": "https://www.jazzbar-vogler.com/"
-}
+
 DATEI = Path("konzerte.json")
 
 jetzt = datetime.now(ZoneInfo("Europe/Berlin"))
@@ -30,7 +27,7 @@ MONATE = [
 veranstaltungen = []
 fehler_quellen = []
 
-print("MUENCHEN LIVE V9")
+print("MUENCHEN LIVE V10")
 print(f"Zeitraum: {heute} bis {ende}")
 
 
@@ -133,7 +130,9 @@ def titel_gueltig(titel):
 
     if titel.casefold() in (
         "info", "tickets", "heute", "morgen",
-        "event", "konzert", "kontakt", "newsletter"
+        "event", "konzert", "kontakt", "newsletter",
+        "get tickets", "see all", "rs:club",
+        "rs:in_concert", "rs:podcasts"
     ):
         return False
 
@@ -266,6 +265,57 @@ def muffatwerk(texte):
         )
 
 
+def rote_sonne(texte):
+
+    for i, text in enumerate(texte):
+
+        if not re.fullmatch(
+            r"\d{1,2}\.\d{1,2}\.\d{4}",
+            text
+        ):
+            continue
+
+        datum = datum_erkennen(text)
+
+        if not datum:
+            continue
+
+        titel = ""
+
+        for kandidat in texte[i + 1:i + 5]:
+
+            if kandidat in ("|", ".", "-", ""):
+                continue
+
+            if re.fullmatch(
+                r"\d{1,2}\.\d{1,2}\.\d{4}",
+                kandidat
+            ):
+                break
+
+            if kandidat.casefold() in (
+                "get tickets", "see all",
+                "rs:club", "rs:in_concert",
+                "rs:podcasts"
+            ):
+                break
+
+            if titel_gueltig(kandidat):
+                titel = kandidat
+                break
+
+        if not titel:
+            continue
+
+        hinzufuegen(
+            datum,
+            titel,
+            "Rote Sonne",
+            "",
+            "Club / Electronic"
+        )
+
+
 def display_text(text):
 
     ersetzungen = {
@@ -300,6 +350,13 @@ def display_format(event):
     else:
         datum_text += " | Zeit offen"
 
+    info1 = "Aktuelle Veranstaltung"
+    info2 = "Details beim Veranstalter"
+
+    if event["ort"] == "Rote Sonne":
+        info1 = "Elektronische Clubkultur"
+        info2 = "Programm: Rote Sonne"
+
     return {
         "datum": datum_text,
         "kuenstler": display_text(event["titel"]),
@@ -307,8 +364,8 @@ def display_format(event):
         "genre": display_text(
             event["kategorie"] or "LIVE EVENT"
         ).upper(),
-        "info1": "Aktuelle Veranstaltung",
-        "info2": "Details beim Veranstalter",
+        "info1": info1,
+        "info2": info2,
         "preis": "Unbekannt"
     }
 
@@ -328,6 +385,9 @@ for ort, url in QUELLEN.items():
 
         elif ort == "Muffatwerk":
             muffatwerk(texte)
+
+        elif ort == "Rote Sonne":
+            rote_sonne(texte)
 
         anzahl = len(veranstaltungen) - vorher
 
@@ -422,38 +482,7 @@ else:
     print("KONZERTDATEI ERFOLGREICH AKTUALISIERT")
     print("Gespeicherte Veranstaltungen:",
           len(veranstaltungen))
-    print("DISPLAY-FORMAT V9")
+    print("DISPLAY-FORMAT V10")
 
 print()
-print("MUENCHEN LIVE V9 ABGESCHLOSSEN")
-print()
-print("=" * 50)
-print("MUENCHEN LIVE V10 - QUELLENTEST")
-print("=" * 50)
-
-for ort, url in TEST_QUELLEN.items():
-
-    print()
-    print("RECHERCHE:", ort)
-
-    try:
-        texte = lade_webseite(url)
-
-        print("Webseite erreichbar")
-        print("Textabschnitte:", len(texte))
-
-        for i, text in enumerate(texte):
-
-            if datum_erkennen(text):
-
-                print()
-                print("DATUMSTREFFER:")
-
-                for zeile in texte[max(0, i-4):i+8]:
-                    print(zeile)
-
-    except Exception as fehler:
-        print("FEHLER:", fehler)
-
-print()
-print("V10 QUELLENTEST ABGESCHLOSSEN")
+print("MUENCHEN LIVE V10 ABGESCHLOSSEN")
