@@ -1,7 +1,7 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-14T20:29:15+01:00",
+  "aktualisiert": "2026-12-14T20:32:36+01:00",
   "konzerte": [
     {
       "datum": "14 DEZ | 20:00",
@@ -49,6 +49,24 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "17 DEZ | Zeit offen",
+      "kuenstler": "Sapphix FLINTA* Club Night",
+      "location": "Rote Sonne",
+      "genre": "CLUB / ELECTRONIC",
+      "info1": "Elektronische Clubkultur",
+      "info2": "Programm: Rote Sonne",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "18 DEZ | Zeit offen",
+      "kuenstler": "Rote Sonne pres.",
+      "location": "Rote Sonne",
+      "genre": "CLUB / ELECTRONIC",
+      "info1": "Elektronische Clubkultur",
+      "info2": "Programm: Rote Sonne",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "18 DEZ | Zeit offen",
       "kuenstler": "blechsonne Muenchen",
       "location": "Import Export",
@@ -85,6 +103,15 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "19 DEZ | Zeit offen",
+      "kuenstler": "slippy series CARGO &#038; Jacky invites",
+      "location": "Rote Sonne",
+      "genre": "CLUB / ELECTRONIC",
+      "info1": "Elektronische Clubkultur",
+      "info2": "Programm: Rote Sonne",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "20 DEZ | 20:00",
       "kuenstler": "Weihnachtsshow 2026",
       "location": "Ampere",
@@ -104,11 +131,38 @@
     },
     {
       "datum": "22 DEZ | Zeit offen",
+      "kuenstler": "HOMECOMING geht in die erste Runde! Wir als Muenchner Kuenstler*innen wollen die Chance des bevorstehenden Weihnachtsfestes nutzen, um mit Freund*innen, Fans und Familie einen Abend voller Musik und Party auf [&hellip;]",
+      "location": "Rote Sonne",
+      "genre": "CLUB / ELECTRONIC",
+      "info1": "Elektronische Clubkultur",
+      "info2": "Programm: Rote Sonne",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "22 DEZ | Zeit offen",
       "kuenstler": "TurnTableTennis",
       "location": "Import Export",
       "genre": "EVENT",
       "info1": "Aktuelle Veranstaltung",
       "info2": "Details beim Veranstalter",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "24 DEZ | Zeit offen",
+      "kuenstler": "RS:CommunityNight pres. by Unknown Future",
+      "location": "Rote Sonne",
+      "genre": "CLUB / ELECTRONIC",
+      "info1": "Elektronische Clubkultur",
+      "info2": "Programm: Rote Sonne",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "25 DEZ | Zeit offen",
+      "kuenstler": "Supergarryklein",
+      "location": "Rote Sonne",
+      "genre": "CLUB / ELECTRONIC",
+      "info1": "Elektronische Clubkultur",
+      "info2": "Programm: Rote Sonne",
       "preis": "Unbekannt"
     },
     {
