@@ -250,70 +250,9 @@ def wort_finden(text, wort):
 
 GENRE_BEGRIFFE = {
 
-    "Ballett": [
-        "Ballett",
-        "Ballet"
-    ],
-
-    "Jazz": [
-        "Jazz",
-        "Swing",
-        "Big Band",
-        "Bebop"
-    ],
-
-    "Klassik": [
-        "Klassik",
-        "klassische Musik",
-        "Orchester",
-        "Sinfonie",
-        "Kammermusik",
-        "Mozart",
-        "Beethoven"
-    ],
-
-    "Blues": [
-        "Blues"
-    ],
-
-    "Soul": [
-        "Soul"
-    ],
-
-    "Funk": [
-        "Funk"
-    ],
-
-    "Indie": [
-        "Indie",
-        "Independent"
-    ],
-
-    "Alternative": [
-        "Alternative"
-    ],
-
-    "Weltmusik": [
-        "Weltmusik",
-        "World Music"
-    ],
-
-    "Rock": [
-        "Rock",
-        "Hard Rock"
-    ],
-
-    "Singer-Songwriter": [
-        "Singer-Songwriter",
-        "Songwriter"
-    ],
-
-    "Pop": [
-        "Pop",
-        "Popmusik"
-    ]
-}
-
+ if "pur" in text.split():
+    if "Pop" in MUSIK and "Pop" not in treffer:
+        treffer.append("Pop")
 
 def genre_erkennen(titel, beschreibung):
 
