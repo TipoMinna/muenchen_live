@@ -372,8 +372,9 @@ def genre_erkennen(titel, beschreibung):
             "singer-songwriter", "songwriter"
         ],
 
-        "Pop": [
-            "pop", "popmusik", "pur"
+"Pop": [
+    "pop", "popmusik"
+]
         ]
     }
 
@@ -395,7 +396,12 @@ def genre_erkennen(titel, beschreibung):
 
             if genre in MUSIK and genre not in treffer:
                 treffer.append(genre)
+# Bekannte Künstler gezielt zuordnen
 
+if "pur" in text.split():
+
+    if "Pop" in MUSIK and "Pop" not in treffer:
+        treffer.append("Pop")
     return treffer
 
 
