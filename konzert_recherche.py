@@ -1,43 +1,45 @@
 import json
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.request import Request, urlopen
-
-VERANSTALTUNGSORTE = [
-    "Rote Sonne",
-    "Import Export",
-    "Muenchner Kammerspiele",
-    "Residenztheater",
-    "Villa Stuck",
-    "Muffathalle",
-    "Ampere",
-    "Gasteig HP8",
-    "Volkstheater",
-    "Milla Club",
-    "Substanz",
-    "Amerikahaus",
-    "Unter Deck",
-    "Jazzbar Vogler",
-    "Bayerischer Hof",
-    "Mr. B's",
-    "Bar Gabanyi",
-    "Nationaltheater",
-    "Unterfahrt"
-]
+from html import unescape
 
 QUELLEN = {
     "Import Export": "https://import-export.cc/",
-    "Milla Club": "https://www.milla-club.de/",
-    "Muffathalle und Ampere": "https://www.muffatwerk.de/"
+    "Muffatwerk": "https://www.muffatwerk.de/"
 }
+
+HEUTE = datetime.now(ZoneInfo("Europe/Berlin")).date()
+ENDE = HEUTE + timedelta(days=30)
+
+
+def finde_events(objekt):
+    if isinstance(objekt, list):
+        for eintrag in objekt:
+            yield from finde_events(eintrag)
+
+    elif isinstance(objekt, dict):
+        typ = objekt.get("@type", [])
+        if isinstance(typ, str):
+            typ = [typ]
+
+        if any(t.endswith("Event") for t in typ):
+            yield objekt
+
+        for wert in objekt.values():
+            if isinstance(wert, (dict, list)):
+                yield from finde_events(wert)
 
 
 def online_recherche():
-    print("\nONLINE-RECHERCHE")
-    erfolgreich = 0
+    ergebnisse = []
+    gesehen = set()
 
     for name, url in QUELLEN.items():
+        print(f"\nRECHERCHE: {name}")
+
         try:
             request = Request(
                 url,
@@ -45,42 +47,89 @@ def online_recherche():
             )
 
             with urlopen(request, timeout=30) as response:
-                html = response.read()
+                html = response.read().decode(
+                    "utf-8", errors="replace"
+                )
 
-            print(f"{name}: Erreichbar")
-            print(f"Geladene Daten: {len(html)} Bytes")
-            erfolgreich += 1
+            print(f"Webseite geladen: {len(html)} Zeichen")
+
+            bloecke = re.findall(
+                r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+                html,
+                re.DOTALL | re.IGNORECASE
+            )
+
+            print(f"Strukturierte Datenbloecke: {len(bloecke)}")
+
+            anzahl = 0
+
+            for block in bloecke:
+                try:
+                    daten = json.loads(block)
+                except json.JSONDecodeError:
+                    continue
+
+                for event in finde_events(daten):
+                    titel = event.get("name", "")
+                    start = event.get("startDate", "")
+
+                    if not titel or not start:
+                        continue
+
+                    try:
+                        datum = datetime.fromisoformat(
+                            start.replace("Z", "+00:00")
+                        ).date()
+                    except (ValueError, AttributeError):
+                        continue
+
+                    if not HEUTE <= datum <= ENDE:
+                        continue
+
+                    schluessel = (titel, start, name)
+
+                    if schluessel in gesehen:
+                        continue
+
+                    gesehen.add(schluessel)
+
+                    ergebnisse.append({
+                        "titel": unescape(titel),
+                        "datum": start,
+                        "ort": name,
+                        "link": event.get("url", url)
+                    })
+
+                    anzahl += 1
+                    print(f"{datum}: {titel}")
+
+            print(f"Gefundene Veranstaltungen: {anzahl}")
 
         except Exception as fehler:
-            print(f"{name}: Fehler - {fehler}")
+            print(f"Fehler: {fehler}")
 
-    print(f"\nErreichbare Quellen: {erfolgreich}/{len(QUELLEN)}")
-
-    if erfolgreich == 0:
-        raise RuntimeError("Keine Veranstaltungsquelle erreichbar")
+    return ergebnisse
 
 
 def main():
-    heute = datetime.now(ZoneInfo("Europe/Berlin")).date()
-    ende = heute + timedelta(days=30)
+    print("MUENCHEN LIVE V5")
+    print(f"Zeitraum: {HEUTE} bis {ENDE}")
 
-    print("MUENCHEN LIVE V4")
-    print("Persoenlicher Konzert- und Kulturradar")
-    print(f"Zeitraum: {heute} bis {ende}")
-    print(f"Veranstaltungsorte: {len(VERANSTALTUNGSORTE)}")
+    ergebnisse = online_recherche()
 
-    for ort in VERANSTALTUNGSORTE:
-        print(f" - {ort}")
+    ergebnisse.sort(key=lambda e: e["datum"])
 
-    datei = Path("konzerte.json")
+    print("\nRECHERCHEERGEBNIS")
+    print(f"Veranstaltungen insgesamt: {len(ergebnisse)}")
 
-    with datei.open(encoding="utf-8") as f:
-        daten = json.load(f)
+    print(json.dumps(
+        ergebnisse,
+        ensure_ascii=False,
+        indent=2
+    ))
 
-    print("Vorhandene Konzertdatei erfolgreich gelesen.")
-    print("Vorbereitung abgeschlossen.")
-
-    online_recherche()
+    print("\nTest abgeschlossen.")
+    print("Bestehende Konzertdatei bleibt unveraendert.")
 
 
 if __name__ == "__main__":
