@@ -486,12 +486,11 @@ def suchen(suchbegriff, kategorie=None):
     }
 
     if kategorie:
-
         parameter["title"] = ""
-
-        parameter[
-            "field_category_one_target_id[]"
-        ] = kategorie
+        parameter["field_category_one_target_id[]"] = kategorie
+        parameter["field_category_two_target_id"] = (
+            f"{suchbegriff} ({kategorie})"
+        )
 
     url = SUCHE + "?" + urllib.parse.urlencode(
         parameter
