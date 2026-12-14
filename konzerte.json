@@ -1,22 +1,13 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-14T21:09:52+01:00",
+  "aktualisiert": "2026-12-14T21:20:47+01:00",
   "konzerte": [
     {
       "datum": "14 DEZ | 20:00",
       "kuenstler": "Mor ve Oetesi",
       "location": "Muffathalle",
       "genre": "KONZERT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "14 DEZ | 20:00",
-      "kuenstler": "Poetry Slam",
-      "location": "Ampere",
-      "genre": "POETRY SLAM",
       "info1": "Aktuelle Veranstaltung",
       "info2": "Details beim Veranstalter",
       "preis": "Unbekannt"
@@ -67,48 +58,12 @@
       "preis": "Unbekannt"
     },
     {
-      "datum": "16 DEZ | Zeit offen",
-      "kuenstler": "Half Me",
-      "location": "Feierwerk / Hansa 39",
-      "genre": "HEAVY METAL",
-      "info1": "Weitere Band: Prompts",
-      "info2": "Live im Feierwerk",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "16 DEZ | Zeit offen",
-      "kuenstler": "Sound and Experiment SAE002 Release",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
       "datum": "17 DEZ | 20:30",
       "kuenstler": "Tania Giannouli & Nils Petter Molvær",
       "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "Live Jazz in der Unterfahrt",
       "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "17 DEZ | Zeit offen",
-      "kuenstler": "CHORRRRR der Freien Szene",
-      "location": "Import Export",
-      "genre": "WORKSHOP",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "17 DEZ | Zeit offen",
-      "kuenstler": "Sapphix FLINTA* Club Night",
-      "location": "Rote Sonne",
-      "genre": "CLUB / ELECTRONIC",
-      "info1": "Elektronische Clubkultur",
-      "info2": "Programm: Rote Sonne",
       "preis": "Unbekannt"
     },
     {
@@ -121,83 +76,11 @@
       "preis": "Unbekannt"
     },
     {
-      "datum": "18 DEZ | Zeit offen",
-      "kuenstler": "Rote Sonne pres.",
-      "location": "Rote Sonne",
-      "genre": "CLUB / ELECTRONIC",
-      "info1": "Elektronische Clubkultur",
-      "info2": "Programm: Rote Sonne",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "18 DEZ | Zeit offen",
-      "kuenstler": "blechsonne Muenchen",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "19 DEZ | 19:30",
-      "kuenstler": "Endstation Sehnsucht Tour 2026",
-      "location": "Ampere",
-      "genre": "KONZERT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
       "datum": "19 DEZ | 20:30",
       "kuenstler": "Lisa Wahlandt",
       "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "Live Jazz in der Unterfahrt",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "19 DEZ | 23:00",
-      "kuenstler": "Samba, Pagode, Funk, MPB (Música Popular Brasileira) uvm.",
-      "location": "Ampere",
-      "genre": "LIVE EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "19 DEZ | Zeit offen",
-      "kuenstler": "I Set Fire",
-      "location": "Feierwerk / Hansa 39",
-      "genre": "METAL",
-      "info1": "Weitere Band: Chromantic Flash",
-      "info2": "Live im Feierwerk",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "19 DEZ | Zeit offen",
-      "kuenstler": "Realitaet verschwimmt- Liebe bleibt Vol. 4",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "19 DEZ | Zeit offen",
-      "kuenstler": "slippy series CARGO &#038; Jacky invites",
-      "location": "Rote Sonne",
-      "genre": "CLUB / ELECTRONIC",
-      "info1": "Elektronische Clubkultur",
-      "info2": "Programm: Rote Sonne",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "20 DEZ | 20:00",
-      "kuenstler": "Weihnachtsshow 2026",
-      "location": "Ampere",
-      "genre": "KONZERT",
-      "info1": "Aktuelle Veranstaltung",
       "info2": "Details beim Veranstalter",
       "preis": "Unbekannt"
     },
@@ -208,141 +91,6 @@
       "genre": "JAZZ",
       "info1": "Im Dezember uebernimmt die",
       "info2": "Posaunistin Marie Kuhar die...",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "20 DEZ | Zeit offen",
-      "kuenstler": "new basement pres.: Winter Basement Vol. 5",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "21 DEZ | 20:30",
-      "kuenstler": "Jazzrausch Bigband",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
-      "info1": "Live Jazz in der Unterfahrt",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "22 DEZ | 20:30",
-      "kuenstler": "AZOLIA",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
-      "info1": "In einer Woche, am 29.",
-      "info2": "Dezember also, jaehrt sich...",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "22 DEZ | Zeit offen",
-      "kuenstler": "HOMECOMING geht in die erste Runde! Wir als Muenchner Kuenstler*innen wollen die Chance des bevorstehenden Weihnachtsfestes nutzen, um mit Freund*innen, Fans und Familie einen Abend voller Musik und Party auf [&hellip;]",
-      "location": "Rote Sonne",
-      "genre": "CLUB / ELECTRONIC",
-      "info1": "Elektronische Clubkultur",
-      "info2": "Programm: Rote Sonne",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "22 DEZ | Zeit offen",
-      "kuenstler": "TurnTableTennis",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "24 DEZ | Zeit offen",
-      "kuenstler": "RS:CommunityNight pres. by Unknown Future",
-      "location": "Rote Sonne",
-      "genre": "CLUB / ELECTRONIC",
-      "info1": "Elektronische Clubkultur",
-      "info2": "Programm: Rote Sonne",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "25 DEZ | Zeit offen",
-      "kuenstler": "Supergarryklein",
-      "location": "Rote Sonne",
-      "genre": "CLUB / ELECTRONIC",
-      "info1": "Elektronische Clubkultur",
-      "info2": "Programm: Rote Sonne",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "28 DEZ | Zeit offen",
-      "kuenstler": "Happy Life - Release Show",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "29 DEZ | Zeit offen",
-      "kuenstler": "The Tonecooks + Flamino Hot + Colectivo Racha",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "31 DEZ | 22:00",
-      "kuenstler": "Fancy Footwork, Old but Gold Floor, Transglobal",
-      "location": "Muffatwerk All-Area",
-      "genre": "PARTY",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "05 JAN | 20:30",
-      "kuenstler": "mit Elena Rud, NIKRA, Fahrlænd",
-      "location": "Muffatwerk",
-      "genre": "LIVE EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "08 JAN | Zeit offen",
-      "kuenstler": "Oktagon pres.: Frequency Connection",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "09 JAN | Zeit offen",
-      "kuenstler": "Balkan Beats Best",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "12 JAN | Zeit offen",
-      "kuenstler": "Tanz Performance",
-      "location": "Muffathalle -12.01.27 & 13.01.27",
-      "genre": "LIVE EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "13 JAN | Zeit offen",
-      "kuenstler": "target pres.: DONKEY KID",
-      "location": "Import Export",
-      "genre": "EVENT",
-      "info1": "Aktuelle Veranstaltung",
-      "info2": "Details beim Veranstalter",
       "preis": "Unbekannt"
     }
   ]
