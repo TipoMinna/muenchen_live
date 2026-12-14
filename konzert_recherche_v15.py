@@ -14,11 +14,20 @@ REGELN = json.loads(
 )
 
 heute = datetime.now(ZoneInfo("Europe/Berlin")).date()
+
 ende = heute + timedelta(
     days=REGELN["vorschau_tage"] - 1
 )
 
 BASIS = "https://www.muenchen.de/veranstaltungen/event"
+
+KATEGORIEN = {
+    "Jazz": "28104",
+    "Klassik": "27899",
+    "Konzerte": "27886",
+    "Pop": "27889"
+}
+
 
 class TextParser(HTMLParser):
 
@@ -33,7 +42,9 @@ class TextParser(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
-            self.ignorieren = max(0, self.ignorieren - 1)
+            self.ignorieren = max(
+                0, self.ignorieren - 1
+            )
 
     def handle_data(self, data):
         if not self.ignorieren:
@@ -53,17 +64,9 @@ def laden(suche):
         "field_subevent_tags_target_id": ""
     }
 
-      kategorien = {
-        "Jazz": "28104",
-        "Klassik": "27899",
-        "Konzerte": "27886",
-        "Pop": "27889"
-    }
-
-    if suche in kategorien:
+    if suche in KATEGORIEN:
         parameter["title"] = ""
-        parameter["field_category_one_target_id[]"] = kategorien[suche]
-        parameter["field_category_two_target_id"] = ""
+        parameter["field_category_one_target_id[]"] = KATEGORIEN[suche]
 
     url = BASIS + "?" + urllib.parse.urlencode(parameter)
 
@@ -88,7 +91,7 @@ def laden(suche):
 veranstaltungen = {}
 fehler = []
 
-print("MUENCHEN LIVE V15")
+print("MUENCHEN LIVE V15.1")
 print("ZENTRALE HIGHLIGHT-RECHERCHE")
 print("Zeitraum:", heute, "bis", ende)
 
@@ -96,6 +99,8 @@ for genre in REGELN["musikrichtungen"]:
 
     print()
     print("SUCHE:", genre)
+
+    anzahl = 0
 
     try:
         texte = laden(genre)
@@ -123,7 +128,9 @@ for genre in REGELN["musikrichtungen"]:
 
             location = ""
 
-            for j in range(i + 1, min(i + 8, len(texte))):
+            for j in range(
+                i + 1, min(i + 8, len(texte))
+            ):
 
                 if texte[j].lower() == "tickets":
                     if j > i + 1:
@@ -137,7 +144,9 @@ for genre in REGELN["musikrichtungen"]:
 
             if any(
                 re.search(
-                    r"(?<!\w)" + re.escape(wort.casefold()) + r"(?!\w)",
+                    r"(?<!\w)"
+                    + re.escape(wort.casefold())
+                    + r"(?!\w)",
                     prueftext
                 )
                 for wort in REGELN["ausschlussbegriffe"]
@@ -147,6 +156,8 @@ for genre in REGELN["musikrichtungen"]:
             if REGELN["filter"]["kinderveranstaltungen_ausschliessen"]:
                 if "kinder" in titel.casefold():
                     continue
+
+            anzahl += 1
 
             punkte = REGELN["musikrichtungen"][genre]
 
@@ -178,6 +189,8 @@ for genre in REGELN["musikrichtungen"]:
 
             if bisher is None or punkte > bisher["punkte"]:
                 veranstaltungen[schluessel] = event
+
+        print("TREFFER VOR PUNKTEFILTER:", anzahl)
 
     except Exception as e:
         print("FEHLER:", genre, e)
@@ -214,7 +227,10 @@ if REGELN["filter"]["wiederholungen_zusammenfassen"]:
 highlights = highlights[:REGELN["max_highlights"]]
 
 highlights.sort(
-    key=lambda x: (x["datum"], x["uhrzeit"])
+    key=lambda x: (
+        x["datum"],
+        x["uhrzeit"]
+    )
 )
 
 print()
@@ -236,4 +252,4 @@ for event in highlights:
 print()
 print("HIGHLIGHTS:", len(highlights))
 print("FEHLERHAFTE SUCHEN:", fehler)
-print("V15 TEST ABGESCHLOSSEN")
+print("V15.1 TEST ABGESCHLOSSEN")
