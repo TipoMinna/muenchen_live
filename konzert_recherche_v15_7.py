@@ -19,14 +19,31 @@ KATEGORIEN = {
 
 SUCHBEGRIFFE = [
     "Ballett",
+    "Ballet",
+    "Tanztheater",
     "Rock",
     "Indie",
+    "Indie Rock",
     "Blues",
+    "Boogie-Woogie",
     "Soul",
     "Funk",
+    "Swing",
+    "Big Band",
+    "Ska",
+    "Reggae",
+    "Folk",
     "Weltmusik",
+    "World Music",
     "Singer-Songwriter",
-    "Alternative"
+    "Singer Songwriter",
+    "Liedermacher",
+    "Alternative",
+    "Flamenco",
+    "Tango",
+    "Klezmer",
+    "Afrobeat",
+    "Rockabilly"
 ]
 
 veranstaltungen = {}
@@ -190,7 +207,7 @@ def suchen(suche, kategorie=None):
 
 
 print("=" * 60)
-print("MUENCHEN LIVE V15.7")
+print("MUENCHEN LIVE V15.16")
 print("DIREKTE KALENDERRECHERCHE")
 print("Zeitraum:", HEUTE, "bis", ENDE)
 print("=" * 60)
@@ -229,9 +246,9 @@ for v in ergebnisse:
 
 print()
 print("=" * 60)
-print("GESAMTERGEBNIS V15.7")
+print("GESAMTERGEBNIS V15.16")
 print("=" * 60)
 
 print("VERANSTALTUNGEN:", len(ergebnisse))
 print("FEHLER:", fehlerliste)
-print("V15.7 TEST ABGESCHLOSSEN")
+print("V15.16 TEST ABGESCHLOSSEN")
