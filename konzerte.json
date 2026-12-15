@@ -1,26 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-14T23:16:35+01:00",
+  "aktualisiert": "2026-12-15T08:38:02+01:00",
   "konzerte": [
-    {
-      "datum": "14 DEZ | 20:00",
-      "kuenstler": "Chris Hopkins' Swinging Christmas",
-      "location": "Silbersaal im Deutschen Theater",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "14 DEZ | 20:00",
-      "kuenstler": "THE TUBS",
-      "location": "Kranhalle (Feierwerk)",
-      "genre": "ALTERNATIVE / INDIE",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "15 DEZ | 10:00",
       "kuenstler": "»Chefsache«",
@@ -113,6 +95,15 @@
     },
     {
       "datum": "18 DEZ | 20:00",
+      "kuenstler": "Malakov - Indierock",
+      "location": "KulturBunt Neuperlach",
+      "genre": "INDIE / ROCK",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "18 DEZ | 20:00",
       "kuenstler": "Night of the Proms 2026",
       "location": "Olympiahalle",
       "genre": "KLASSIK / POP",
@@ -134,6 +125,15 @@
       "kuenstler": "WELT-WEIHNACHTSKONZERT RUDI ZAPF & FREUNDE",
       "location": "Allerheiligen-Hofkirche",
       "genre": "WELTMUSIK",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "19 DEZ | 17:00",
+      "kuenstler": "Merry Jazzmas! Swingende Weihnachtsmusik",
+      "location": "Silbersaal im Deutschen Theater",
+      "genre": "JAZZ",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
