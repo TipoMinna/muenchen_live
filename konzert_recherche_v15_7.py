@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-HEUTE = datetime.now(ZoneInfo("Europe/Berlin")).date()
+HEUTE = datetime.now(ZoneInfo("Europe/Berlin")).date() + timedelta(days=14)
 ENDE = HEUTE + timedelta(days=13)
 
 BASIS = "https://www.muenchen.de/veranstaltungen/event"
