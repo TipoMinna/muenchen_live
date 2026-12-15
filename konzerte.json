@@ -1,22 +1,22 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-15T13:27:21+01:00",
+  "aktualisiert": "2026-12-15T14:26:26+01:00",
   "konzerte": [
     {
-      "datum": "29 DEZ | 19:30",
-      "kuenstler": "Ensemble Barockin'",
-      "location": "Himmelfahrtskirche Sendling",
-      "genre": "ROCK",
+      "datum": "29 DEZ | 20:00",
+      "kuenstler": "LOISACH MARCI",
+      "location": "Backstage",
+      "genre": "WELTMUSIK",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
     },
     {
-      "datum": "30 DEZ | 20:00",
-      "kuenstler": "HippieKammerOrchester",
-      "location": "Lustspielhaus",
-      "genre": "POP",
+      "datum": "29 DEZ | 20:30",
+      "kuenstler": "MAX.BAB",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
@@ -25,15 +25,51 @@
       "datum": "31 DEZ | 16:00",
       "kuenstler": "Quadro Nuevo",
       "location": "Hochschule fuer Musik und Theater",
+      "genre": "JAZZ / WELTMUSIK",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "02 JAN | 20:30",
+      "kuenstler": "ERIKA STUCKY",
+      "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
     },
     {
-      "datum": "07 JAN | 20:00",
-      "kuenstler": "SALTBRENNT",
+      "datum": "04 JAN | 20:30",
+      "kuenstler": "MUNICH UPTOWN JAZZ ORCHESTRA",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "05 JAN | 20:00",
+      "kuenstler": "ALFONS HASENKNOPF & BAND",
       "location": "Schlachthof",
+      "genre": "WELTMUSIK",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "05 JAN | 20:00",
+      "kuenstler": "The Sweet Simones",
+      "location": "Lustspielhaus",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "05 JAN | 20:30",
+      "kuenstler": "BRAeNDLE • SCHWAGER • MAY",
+      "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "",
       "info2": "",
@@ -43,7 +79,7 @@
       "datum": "08 JAN | 20:00",
       "kuenstler": "LaFee",
       "location": "Backstage",
-      "genre": "POP",
+      "genre": "ROCK / POP",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
@@ -52,7 +88,7 @@
       "datum": "08 JAN | 20:00",
       "kuenstler": "THE BUSTERS",
       "location": "Backstage",
-      "genre": "POP",
+      "genre": "WELTMUSIK",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
@@ -70,7 +106,7 @@
       "datum": "09 JAN | 20:00",
       "kuenstler": "Ludwig Seuss",
       "location": "Lustspielhaus",
-      "genre": "JAZZ",
+      "genre": "BLUES",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
@@ -79,7 +115,7 @@
       "datum": "09 JAN | 20:00",
       "kuenstler": "tAKiDA",
       "location": "Zenith",
-      "genre": "POP",
+      "genre": "ROCK",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
@@ -89,6 +125,15 @@
       "kuenstler": "NEUJAHRSKONZERT RUDI ZAPF & FREUNDE",
       "location": "Johannissaal",
       "genre": "WELTMUSIK",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "11 JAN | 20:30",
+      "kuenstler": "GUIDO MAY BIGBAND",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
