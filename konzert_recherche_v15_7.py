@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from quelle_unterfahrt import unterfahrt_recherche
+from quelle_muffathalle import muffathalle_recherche
 
 HEUTE = datetime.now(ZoneInfo("Europe/Berlin")).date() + timedelta(days=14)
 ENDE = HEUTE + timedelta(days=13)
@@ -235,7 +236,24 @@ for v in unterfahrt_recherche():
         veranstaltungen[schluessel]["genres"].update(
             v["genres"]
         )
+# V15.21 - Muffathalle integrieren
+try:
+    for v in muffathalle_recherche():
+        schluessel = (
+            v["titel"].casefold(),
+            v["datum"],
+            v["uhrzeit"],
+            v["location"].casefold()
+        )
 
+        if schluessel not in veranstaltungen:
+            veranstaltungen[schluessel] = v
+        else:
+            veranstaltungen[schluessel]["genres"].update(v["genres"])
+            veranstaltungen[schluessel]["beschreibung"] = v.get("beschreibung", "")
+
+except Exception as fehler:
+    print("MUFFATHALLE FEHLER:", fehler)
 print()
 print("=" * 60)
 print("GEFUNDENE VERANSTALTUNGEN")
