@@ -104,10 +104,7 @@ def genre_erkennen(v):
 
     titel = v["titel"]
 
-    genres = {
-        g for g in v["genres"]
-        if g in GENRE_PUNKTE
-    }
+    genres = set(v["genres"])
 
     for genre, begriffe in GENRE_BEGRIFFE.items():
 
@@ -123,6 +120,30 @@ def genre_erkennen(v):
 
     if "Ballett" in genres:
         return ["Ballett"]
+
+    if "Klassik" in genres:
+
+        andere_genres = genres.intersection({
+            "Jazz",
+            "Blues",
+            "Soul",
+            "Funk",
+            "Indie",
+            "Alternative",
+            "Rock",
+            "Weltmusik",
+            "Singer-Songwriter"
+        })
+
+        if not andere_genres:
+            return []
+
+        genres = andere_genres
+
+    genres = {
+        g for g in genres
+        if g in GENRE_PUNKTE
+    }
 
     return sorted(
         genres,
@@ -186,8 +207,8 @@ def normalisieren(text):
 
 print()
 print("=" * 60)
-print("MUENCHEN LIVE V15.8")
-print("INTELLIGENTE HIGHLIGHT-AUSWAHL")
+print("MUENCHEN LIVE V15.12")
+print("HIGHLIGHT-AUSWAHL OHNE KLASSIK")
 print("=" * 60)
 
 kandidaten = []
@@ -306,7 +327,7 @@ for v in highlights:
 
 print()
 print("=" * 60)
-print("GESAMTERGEBNIS V15.8")
+print("GESAMTERGEBNIS V15.12")
 print("=" * 60)
 
 print("RECHERCHIERTE VERANSTALTUNGEN:", len(veranstaltungen))
@@ -318,4 +339,4 @@ print("HIGHLIGHTS:", len(highlights))
 print("GENRE-VERTEILUNG:", genre_verteilung)
 
 print()
-print("V15.8 TEST ABGESCHLOSSEN")
+print("V15.12 TEST ABGESCHLOSSEN")
