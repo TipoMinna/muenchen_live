@@ -32,11 +32,17 @@ class MuffatParser(HTMLParser):
                 self.texte.append(text)
 
 
-def muffathalle_test():
+def muffathalle_recherche(test=False):
+
+    ergebnisse = []
+    gesehen = set()
+
+    ende = HEUTE + timedelta(days=90) if test else ENDE
 
     print("=" * 60)
-    print("MUENCHEN LIVE V15.19")
-    print("MUFFATHALLE STRUKTURTEST")
+    print("MUENCHEN LIVE V15.20")
+    print("MUFFATHALLE KONZERTRECHERCHE")
+    print("Zeitraum:", HEUTE, "bis", ende)
     print("=" * 60)
 
     anfrage = urllib.request.Request(
@@ -52,33 +58,109 @@ def muffathalle_test():
 
     texte = parser.texte
 
-    print("TEXTBAUSTEINE:", len(texte))
-
-    anzahl = 0
-
     for i, text in enumerate(texte):
 
-        if re.search(r"\bMuffathalle\b", text, re.IGNORECASE):
+        ort = re.fullmatch(
+            r"Ort:\s*Muffathalle\s*[—–-]\s*(?:Mo|Di|Mi|Do|Fr|Sa|So)\s+(\d{2}\.\d{2})\.?",
+            text,
+            re.IGNORECASE
+        )
 
-            anzahl += 1
+        if not ort or i + 1 >= len(texte):
+            continue
 
-            print()
-            print("MUFFATHALLE FUNDSTELLE", anzahl)
-            print("-" * 40)
+        uhrzeit = texte[i + 1]
 
-            for position in range(
-                max(0, i - 12),
-                min(len(texte), i + 8)
-            ):
-                print(position, "|", texte[position])
+        if not re.fullmatch(r"\d{1,2}:\d{2}", uhrzeit):
+            continue
 
-            if anzahl >= 10:
-                break
+        start = i - 1
 
-    print()
-    print("FUNDSTELLEN:", anzahl)
-    print("V15.19 STRUKTURTEST ABGESCHLOSSEN")
+        while start >= 0 and texte[start] != "Info":
+            start -= 1
+
+        block = texte[start + 1:i]
+
+        if "Konzert" not in block:
+            continue
+
+        if len(block) < 5:
+            continue
+
+        titel = block[0]
+
+        jahr = None
+
+        for j in range(len(block) - 1):
+            if block[j] == ort.group(1):
+                if re.fullmatch(r"\d{2}", block[j + 1]):
+                    jahr = "20" + block[j + 1]
+                    break
+
+        if jahr is None:
+            continue
+
+        datum = datetime.strptime(
+            ort.group(1) + "." + jahr,
+            "%d.%m.%Y"
+        ).date()
+
+        if not HEUTE <= datum <= ende:
+            continue
+
+        beschreibung = " ".join(block)
+
+        if "abgesagt" in beschreibung.casefold():
+            continue
+
+        schluessel = (
+            titel.casefold(),
+            str(datum),
+            uhrzeit
+        )
+
+        if schluessel in gesehen:
+            continue
+
+        gesehen.add(schluessel)
+
+        veranstaltung = {
+            "titel": titel,
+            "datum": str(datum),
+            "uhrzeit": uhrzeit,
+            "location": "Muffathalle",
+            "genres": set(),
+            "beschreibung": beschreibung,
+            "quelle": "Muffathalle"
+        }
+
+        ergebnisse.append(veranstaltung)
+
+    ergebnisse.sort(
+        key=lambda v: (
+            v["datum"],
+            v["uhrzeit"],
+            v["titel"]
+        )
+    )
+
+    for v in ergebnisse:
+        print(
+            v["datum"],
+            v["uhrzeit"],
+            "|",
+            v["titel"],
+            "|",
+            v["location"]
+        )
+
+    print("=" * 60)
+    print("GESAMTERGEBNIS MUFFATHALLE")
+    print("VERANSTALTUNGEN:", len(ergebnisse))
+    print("=" * 60)
+
+    return ergebnisse
 
 
 if __name__ == "__main__":
-    muffathalle_test()
+    muffathalle_recherche(test=True)
