@@ -1,20 +1,20 @@
 {
-  "projekt": "MUENCHEN LIVE V15",
+  "projekt": "MUENCHEN LIVE V15.13",
   "vorschau_tage": 7,
   "max_highlights": 15,
   "mindest_punktzahl": 30,
   "musikrichtungen": {
     "Ballett": 50,
     "Jazz": 40,
-    "Blues": 35,
-    "Soul": 35,
-    "Funk": 35,
-    "Indie": 30,
-    "Alternative": 30,
-    "Weltmusik": 30,
-    "Rock": 30,
-    "Singer-Songwriter": 30,
-    "Pop": 15
+    "Blues": 40,
+    "Soul": 40,
+    "Funk": 40,
+    "Indie": 35,
+    "Alternative": 35,
+    "Weltmusik": 35,
+    "Rock": 35,
+    "Singer-Songwriter": 35,
+    "Pop": 30
   },
   "ausschlussbegriffe": [
     "Hip-Hop",
