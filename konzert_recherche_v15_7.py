@@ -4,6 +4,7 @@ import urllib.parse
 from html.parser import HTMLParser
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
+from quelle_unterfahrt import unterfahrt_recherche
 
 HEUTE = datetime.now(ZoneInfo("Europe/Berlin")).date() + timedelta(days=14)
 ENDE = HEUTE + timedelta(days=13)
@@ -217,6 +218,23 @@ for name, kategorie in KATEGORIEN.items():
 
 for name in SUCHBEGRIFFE:
     suchen(name)
+# V15.18 - Unterfahrt integrieren
+
+for v in unterfahrt_recherche():
+
+    schluessel = (
+        v["titel"].casefold(),
+        v["datum"],
+        v["uhrzeit"],
+        v["location"].casefold()
+    )
+
+    if schluessel not in veranstaltungen:
+        veranstaltungen[schluessel] = v
+    else:
+        veranstaltungen[schluessel]["genres"].update(
+            v["genres"]
+        )
 
 print()
 print("=" * 60)
