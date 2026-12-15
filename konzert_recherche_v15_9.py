@@ -1,5 +1,5 @@
-import re
 from collections import Counter
+import re
 
 from konzert_recherche_v15_8 import (
     REGELN,
@@ -11,7 +11,6 @@ MAX_HIGHLIGHTS = REGELN["max_highlights"]
 MIN_PUNKTE = REGELN["mindest_punktzahl"]
 
 GENRE_LIMITS = {
-    "Klassik": 5,
     "Jazz": 5,
     "Ballett": 2
 }
@@ -19,8 +18,6 @@ GENRE_LIMITS = {
 KUENSTLER_BONUS = {
     "Gregory Porter": 25,
     "Glenn Miller": 15,
-    "Xuefei Yang": 15,
-    "Night of the Proms": 15,
     "MAXJOSEPH": 10,
     "The Tubs": 10,
     "Rudi Zapf": 10
@@ -58,8 +55,8 @@ def programm_schluessel(v):
 
 print()
 print("=" * 60)
-print("MUENCHEN LIVE V15.9")
-print("AUSGEWOGENE HIGHLIGHT-AUSWAHL")
+print("MUENCHEN LIVE V15.12")
+print("GENRE-VIELFALT OHNE KLASSIK")
 print("=" * 60)
 
 bewertet = []
@@ -102,15 +99,21 @@ for original in kandidaten:
             break
 
     if "cuban christmas" in titel:
-
-        v["genres"] = ["Weltmusik", "Klassik"]
+        v["genres"] = ["Weltmusik"]
 
     if "maxjoseph" in titel:
-
         v["genres"] = ["Weltmusik", "Jazz"]
 
-    if v["punkte"] >= MIN_PUNKTE:
+    v["genres"] = [
+        genre for genre in v["genres"]
+        if genre in REGELN["musikrichtungen"]
+        and genre != "Klassik"
+    ]
 
+    if not v["genres"]:
+        continue
+
+    if v["punkte"] >= MIN_PUNKTE:
         bewertet.append(v)
 
 
@@ -134,7 +137,6 @@ for v in bewertet:
         continue
 
     bekannte_programme.add(schluessel)
-
     bereinigt.append(v)
 
 
@@ -154,7 +156,6 @@ for v in bereinigt:
         continue
 
     highlights.append(v)
-
     genre_zaehler[genre] += 1
 
     if len(highlights) >= MAX_HIGHLIGHTS:
@@ -171,13 +172,12 @@ highlights.sort(
 
 print()
 print("=" * 60)
-print("AUSGEWAEHLTE HIGHLIGHTS V15.9")
+print("AUSGEWAEHLTE HIGHLIGHTS")
 print("=" * 60)
 
 for nummer, v in enumerate(highlights, start=1):
 
     print()
-
     print(
         nummer,
         "|", v["datum"],
@@ -188,19 +188,18 @@ for nummer, v in enumerate(highlights, start=1):
     print("ORT:", v["location"])
     print("GENRE:", ", ".join(v["genres"]))
     print("PUNKTE:", v["punkte"])
-    print("BEWERTUNG:", ", ".join(v["gruende"]))
 
 
 print()
 print("=" * 60)
-print("GESAMTERGEBNIS V15.9")
+print("GESAMTERGEBNIS V15.12")
 print("=" * 60)
 
-print("KANDIDATEN V15.8:", len(kandidaten))
+print("KANDIDATEN:", len(kandidaten))
 print("NEU BEWERTET:", len(bewertet))
-print("NACH PROGRAMMBEREINIGUNG:", len(bereinigt))
+print("NACH BEREINIGUNG:", len(bereinigt))
 print("HIGHLIGHTS:", len(highlights))
 print("GENRE-VERTEILUNG:", dict(genre_zaehler))
 
 print()
-print("V15.9 TEST ABGESCHLOSSEN")
+print("V15.12 TEST ABGESCHLOSSEN")
