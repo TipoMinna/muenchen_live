@@ -11,7 +11,7 @@ MAX_HIGHLIGHTS = REGELN["max_highlights"]
 MIN_PUNKTE = REGELN["mindest_punktzahl"]
 
 GENRE_LIMITS = {
-    "Jazz": 5,
+    "Jazz": 7,
     "Ballett": 2
 }
 
