@@ -1,35 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-15T08:38:02+01:00",
+  "aktualisiert": "2026-12-15T13:05:55+01:00",
   "konzerte": [
-    {
-      "datum": "15 DEZ | 10:00",
-      "kuenstler": "»Chefsache«",
-      "location": "Isarphilharmonie",
-      "genre": "KLASSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "15 DEZ | 19:00",
-      "kuenstler": "Spanish Guitar Classics with Xuefei Yang",
-      "location": "Gasteig HP8",
-      "genre": "KLASSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "15 DEZ | 19:30",
-      "kuenstler": "Gala del Centenario",
-      "location": "Herkulessaal der Residenz",
-      "genre": "KLASSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "15 DEZ | 20:00",
       "kuenstler": "MAXJOSEPH",
@@ -67,15 +40,6 @@
       "preis": "Unbekannt"
     },
     {
-      "datum": "17 DEZ | 18:30",
-      "kuenstler": "Meisterkonzert im Max-Joseph-Saal",
-      "location": "Max-Joseph-Saal",
-      "genre": "KLASSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
       "datum": "17 DEZ | 20:00",
       "kuenstler": "Vlado Grizelj Band",
       "location": "Pasinger Fabrik",
@@ -103,19 +67,10 @@
       "preis": "Unbekannt"
     },
     {
-      "datum": "18 DEZ | 20:00",
-      "kuenstler": "Night of the Proms 2026",
-      "location": "Olympiahalle",
-      "genre": "KLASSIK / POP",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
       "datum": "19 DEZ | 15:00",
       "kuenstler": "Cuban Christmas",
       "location": "Isarphilharmonie",
-      "genre": "WELTMUSIK / KLASSIK",
+      "genre": "WELTMUSIK",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
@@ -134,6 +89,15 @@
       "kuenstler": "Merry Jazzmas! Swingende Weihnachtsmusik",
       "location": "Silbersaal im Deutschen Theater",
       "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "19 DEZ | 20:00",
+      "kuenstler": "DANGER DAN",
+      "location": "Zenith",
+      "genre": "SINGER-SONGWRITER / POP",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
