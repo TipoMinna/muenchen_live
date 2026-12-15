@@ -1,128 +1,74 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-15T13:24:09+01:00",
+  "aktualisiert": "2026-12-15T13:27:21+01:00",
   "konzerte": [
     {
-      "datum": "15 DEZ | 20:00",
-      "kuenstler": "MAXJOSEPH",
-      "location": "Lustspielhaus",
-      "genre": "WELTMUSIK / JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "15 DEZ | 20:00",
-      "kuenstler": "The Original Glenn Miller Orchestra",
-      "location": "Prinzregententheater",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "15 DEZ | 20:30",
-      "kuenstler": "GREGORY PORTER & Orchestra",
-      "location": "Isarphilharmonie",
-      "genre": "JAZZ / SOUL",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "16 DEZ | 20:00",
-      "kuenstler": "Amaré - Brasilianischer Jazz",
-      "location": "Silbersaal im Deutschen Theater",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "17 DEZ | 20:00",
-      "kuenstler": "Vlado Grizelj Band",
-      "location": "Pasinger Fabrik",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "18 DEZ | 19:30",
-      "kuenstler": "Der Nussknacker",
-      "location": "Prinzregententheater",
-      "genre": "BALLETT",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "18 DEZ | 20:00",
-      "kuenstler": "Malakov - Indierock",
-      "location": "KulturBunt Neuperlach",
-      "genre": "INDIE / ROCK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "19 DEZ | 15:00",
-      "kuenstler": "Cuban Christmas",
-      "location": "Isarphilharmonie",
-      "genre": "WELTMUSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "19 DEZ | 16:00",
-      "kuenstler": "WELT-WEIHNACHTSKONZERT RUDI ZAPF & FREUNDE",
-      "location": "Allerheiligen-Hofkirche",
-      "genre": "WELTMUSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "19 DEZ | 17:00",
-      "kuenstler": "Merry Jazzmas! Swingende Weihnachtsmusik",
-      "location": "Silbersaal im Deutschen Theater",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "19 DEZ | 20:00",
-      "kuenstler": "DANGER DAN",
-      "location": "Zenith",
-      "genre": "SINGER-SONGWRITER / POP",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "22 DEZ | 20:00",
-      "kuenstler": "Weihnachtliche Barockmusik",
-      "location": "Max-Joseph-Saal",
+      "datum": "29 DEZ | 19:30",
+      "kuenstler": "Ensemble Barockin'",
+      "location": "Himmelfahrtskirche Sendling",
       "genre": "ROCK",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
     },
     {
-      "datum": "23 DEZ | 15:00",
-      "kuenstler": "Christmas Swing",
-      "location": "Isarphilharmonie",
+      "datum": "30 DEZ | 20:00",
+      "kuenstler": "HippieKammerOrchester",
+      "location": "Lustspielhaus",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "31 DEZ | 16:00",
+      "kuenstler": "Quadro Nuevo",
+      "location": "Hochschule fuer Musik und Theater",
       "genre": "JAZZ",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
     },
     {
-      "datum": "25 DEZ | 20:00",
-      "kuenstler": "Willy Michl",
+      "datum": "07 JAN | 20:00",
+      "kuenstler": "SALTBRENNT",
+      "location": "Schlachthof",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "08 JAN | 20:00",
+      "kuenstler": "LaFee",
+      "location": "Backstage",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "08 JAN | 20:00",
+      "kuenstler": "THE BUSTERS",
+      "location": "Backstage",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "09 JAN | 19:00",
+      "kuenstler": "The Rock'n'Roll Wrestling Bash",
+      "location": "Backstage",
+      "genre": "ROCK",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "09 JAN | 20:00",
+      "kuenstler": "Ludwig Seuss",
       "location": "Lustspielhaus",
       "genre": "JAZZ",
       "info1": "",
@@ -130,10 +76,19 @@
       "preis": "Unbekannt"
     },
     {
-      "datum": "28 DEZ | 20:00",
-      "kuenstler": "The Queens of Soul",
-      "location": "Herkulessaal der Residenz",
-      "genre": "SOUL",
+      "datum": "09 JAN | 20:00",
+      "kuenstler": "tAKiDA",
+      "location": "Zenith",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "10 JAN | 17:00",
+      "kuenstler": "NEUJAHRSKONZERT RUDI ZAPF & FREUNDE",
+      "location": "Johannissaal",
+      "genre": "WELTMUSIK",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
