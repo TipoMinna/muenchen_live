@@ -10,7 +10,6 @@ with REGELDATEI.open(encoding="utf-8") as datei:
 
 MAX_HIGHLIGHTS = REGELN["max_highlights"]
 MIN_PUNKTE = REGELN["mindest_punktzahl"]
-
 GENRE_PUNKTE = REGELN["musikrichtungen"]
 
 KUENSTLER_GENRES = {
@@ -27,7 +26,16 @@ KUENSTLER_GENRES = {
     "Adventsmusik": ["Klassik"],
     "CelloNation": ["Klassik"],
     "Rudi Zapf": ["Weltmusik"],
-    "Cuban Christmas": ["Weltmusik"]
+    "Cuban Christmas": ["Weltmusik"],
+    "Loisach Marci": ["Weltmusik"],
+    "The Sweet Simones": ["Jazz"],
+    "Alfons Hasenknopf": ["Weltmusik"],
+    "Quadro Nuevo": ["Jazz", "Weltmusik"],
+    "Ludwig Seuss": ["Blues"],
+    "The Busters": ["Weltmusik"],
+    "tAKiDA": ["Rock"],
+    "LaFee": ["Pop", "Rock"],
+    "Ensemble Barockin": ["Klassik"]
 }
 
 ZUSAETZLICHE_AUSSCHLUESSE = [
@@ -39,7 +47,16 @@ ZUSAETZLICHE_AUSSCHLUESSE = [
     "VIP Package",
     "Upgrade",
     "Ticketpaket",
-    "Meet & Greet"
+    "Meet & Greet",
+    "Orden Ogan",
+    "Blasting Bavaria Tour",
+    "Punchfest",
+    "Metal",
+    "Death Metal",
+    "Black Metal",
+    "Power Metal",
+    "Thrash Metal",
+    "Industrial Metal"
 ]
 
 AUSSCHLUESSE = (
@@ -48,21 +65,65 @@ AUSSCHLUESSE = (
 )
 
 GENRE_BEGRIFFE = {
-    "Ballett": ["ballett", "ballet"],
-    "Jazz": ["jazz", "swing"],
-    "Klassik": [
-        "klassik", "classical", "classics",
-        "kammermusik", "oratorium"
+    "Ballett": [
+        "ballett", "ballet"
     ],
-    "Blues": ["blues"],
-    "Soul": ["soul"],
-    "Funk": ["funk"],
-    "Indie": ["indie", "indierock"],
-    "Alternative": ["alternative"],
-    "Rock": ["rock", "indierock"],
-    "Weltmusik": ["weltmusik", "world music"],
-    "Singer-Songwriter": ["singer-songwriter"],
-    "Pop": ["pop"]
+    "Jazz": [
+        "jazz", "swing", "bebop",
+        "big band", "gypsy jazz",
+        "smooth jazz", "jazzrock"
+    ],
+    "Klassik": [
+        "klassik", "classical",
+        "kammermusik", "oratorium",
+        "barock", "barockmusik",
+        "sinfoniekonzert",
+        "meisterkonzert",
+        "vivaldi", "beethoven",
+        "mozart", "chopin",
+        "oper", "operette"
+    ],
+    "Blues": [
+        "blues", "boogie",
+        "boogie-woogie", "bluesrock",
+        "rhythm and blues"
+    ],
+    "Soul": [
+        "soul", "neo soul",
+        "motown"
+    ],
+    "Funk": [
+        "funk", "funkrock"
+    ],
+    "Indie": [
+        "indie", "indierock",
+        "indie rock", "indie pop"
+    ],
+    "Alternative": [
+        "alternative", "alternative rock"
+    ],
+    "Rock": [
+        "rock", "rockmusik",
+        "rock'n'roll", "rock and roll",
+        "rockabilly", "soft rock",
+        "folkrock"
+    ],
+    "Weltmusik": [
+        "weltmusik", "world music",
+        "folk", "folkmusik",
+        "ska", "reggae", "latin",
+        "afrobeat", "flamenco",
+        "tango", "klezmer",
+        "balkan", "crossover"
+    ],
+    "Singer-Songwriter": [
+        "singer-songwriter",
+        "singer songwriter",
+        "songwriter", "liedermacher"
+    ],
+    "Pop": [
+        "pop", "popmusik", "poprock"
+    ]
 }
 
 PROGRAMM_BEGRIFFE = [
@@ -82,19 +143,33 @@ def enthaelt(text, begriff):
         + r"(?!\w)"
     )
 
-    return bool(re.search(muster, text.casefold()))
+    return bool(
+        re.search(muster, text.casefold())
+    )
+
+
+def veranstaltungstext(v):
+
+    return " ".join(
+        str(v.get(feld) or "")
+        for feld in [
+            "titel",
+            "beschreibung",
+            "description"
+        ]
+    )
 
 
 def ausschliessen(v):
 
-    titel = v["titel"]
+    text = veranstaltungstext(v)
 
-    if enthaelt(titel, "PUR"):
+    if enthaelt(v["titel"], "PUR"):
         return "PUR vorerst ausgenommen"
 
     for begriff in AUSSCHLUESSE:
 
-        if enthaelt(titel, begriff):
+        if enthaelt(text, begriff):
             return begriff
 
     return None
@@ -103,42 +178,54 @@ def ausschliessen(v):
 def genre_erkennen(v):
 
     titel = v["titel"]
+    text = veranstaltungstext(v)
 
-    genres = set(v["genres"])
+    # Bekannte Kuenstler haben Vorrang
+    for kuenstler, zuordnung in KUENSTLER_GENRES.items():
+
+        if enthaelt(titel, kuenstler):
+
+            if "Ballett" in zuordnung:
+                return ["Ballett"]
+
+            if "Klassik" in zuordnung:
+                return []
+
+            return sorted(
+                [
+                    g for g in zuordnung
+                    if g in GENRE_PUNKTE
+                ],
+                key=lambda g: (-GENRE_PUNKTE[g], g)
+            )
+
+    genres = set()
 
     for genre, begriffe in GENRE_BEGRIFFE.items():
 
         for begriff in begriffe:
 
-            if enthaelt(titel, begriff):
+            if enthaelt(text, begriff):
                 genres.add(genre)
-
-    for kuenstler, zuordnung in KUENSTLER_GENRES.items():
-
-        if enthaelt(titel, kuenstler):
-            genres.update(zuordnung)
 
     if "Ballett" in genres:
         return ["Ballett"]
 
     if "Klassik" in genres:
+        return []
 
-        andere_genres = genres.intersection({
-            "Jazz",
-            "Blues",
-            "Soul",
-            "Funk",
-            "Indie",
-            "Alternative",
-            "Rock",
-            "Weltmusik",
-            "Singer-Songwriter"
-        })
+    # Nur bekannte Kalenderkategorien
+    # als zusaetzlichen Hinweis verwenden
+    kalender_genres = set(v.get("genres", []))
 
-        if not andere_genres:
+    if "Klassik" in kalender_genres:
+        if not genres:
             return []
 
-        genres = andere_genres
+    for genre in ("Jazz", "Pop"):
+
+        if genre in kalender_genres:
+            genres.add(genre)
 
     genres = {
         g for g in genres
@@ -169,7 +256,6 @@ def bewerten(v, genres):
         if enthaelt(v["location"], ort):
 
             bonus = REGELN["veranstaltungsort_bonus"]
-
             punkte += bonus
 
             gruende.append(
@@ -207,8 +293,8 @@ def normalisieren(text):
 
 print()
 print("=" * 60)
-print("MUENCHEN LIVE V15.12")
-print("HIGHLIGHT-AUSWAHL OHNE KLASSIK")
+print("MUENCHEN LIVE V15.15")
+print("VERBESSERTE GENRE-ERKENNUNG")
 print("=" * 60)
 
 kandidaten = []
@@ -232,7 +318,6 @@ for v in veranstaltungen.values():
         continue
 
     genres = genre_erkennen(v)
-
     punkte, gruende = bewerten(v, genres)
 
     if punkte < MIN_PUNKTE:
@@ -242,7 +327,9 @@ for v in veranstaltungen.values():
         print(
             "NICHT AUSGEWAEHLT:",
             v["titel"],
-            "| Punkte:", punkte
+            "| Punkte:", punkte,
+            "| Kalender:",
+            ", ".join(sorted(v.get("genres", [])))
         )
 
         continue
@@ -327,7 +414,7 @@ for v in highlights:
 
 print()
 print("=" * 60)
-print("GESAMTERGEBNIS V15.12")
+print("GESAMTERGEBNIS V15.15")
 print("=" * 60)
 
 print("RECHERCHIERTE VERANSTALTUNGEN:", len(veranstaltungen))
@@ -339,4 +426,4 @@ print("HIGHLIGHTS:", len(highlights))
 print("GENRE-VERTEILUNG:", genre_verteilung)
 
 print()
-print("V15.12 TEST ABGESCHLOSSEN")
+print("V15.15 TEST ABGESCHLOSSEN")
