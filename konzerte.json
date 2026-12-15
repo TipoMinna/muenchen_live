@@ -1,7 +1,7 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-15T13:05:55+01:00",
+  "aktualisiert": "2026-12-15T13:12:19+01:00",
   "konzerte": [
     {
       "datum": "15 DEZ | 20:00",
@@ -98,6 +98,24 @@
       "kuenstler": "DANGER DAN",
       "location": "Zenith",
       "genre": "SINGER-SONGWRITER / POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "21 DEZ | 19:30",
+      "kuenstler": "RAKETENUMSCHAU + QUIRINELLO",
+      "location": "Substanz",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "21 DEZ | 20:00",
+      "kuenstler": "ERDMOeBEL",
+      "location": "Backstage",
+      "genre": "POP",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
