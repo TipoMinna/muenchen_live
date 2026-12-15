@@ -1,7 +1,7 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-15T13:12:19+01:00",
+  "aktualisiert": "2026-12-15T13:24:09+01:00",
   "konzerte": [
     {
       "datum": "15 DEZ | 20:00",
@@ -103,19 +103,37 @@
       "preis": "Unbekannt"
     },
     {
-      "datum": "21 DEZ | 19:30",
-      "kuenstler": "RAKETENUMSCHAU + QUIRINELLO",
-      "location": "Substanz",
-      "genre": "POP",
+      "datum": "22 DEZ | 20:00",
+      "kuenstler": "Weihnachtliche Barockmusik",
+      "location": "Max-Joseph-Saal",
+      "genre": "ROCK",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
     },
     {
-      "datum": "21 DEZ | 20:00",
-      "kuenstler": "ERDMOeBEL",
-      "location": "Backstage",
-      "genre": "POP",
+      "datum": "23 DEZ | 15:00",
+      "kuenstler": "Christmas Swing",
+      "location": "Isarphilharmonie",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "25 DEZ | 20:00",
+      "kuenstler": "Willy Michl",
+      "location": "Lustspielhaus",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "28 DEZ | 20:00",
+      "kuenstler": "The Queens of Soul",
+      "location": "Herkulessaal der Residenz",
+      "genre": "SOUL",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
