@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 HEUTE = datetime.now(ZoneInfo("Europe/Berlin")).date()
-ENDE = HEUTE + timedelta(days=6)
+ENDE = HEUTE + timedelta(days=13)
 
 BASIS = "https://www.muenchen.de/veranstaltungen/event"
 
