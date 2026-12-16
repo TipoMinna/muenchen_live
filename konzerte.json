@@ -1,19 +1,10 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-15T14:38:46+01:00",
+  "aktualisiert": "2026-12-16T07:41:37+01:00",
   "konzerte": [
     {
-      "datum": "29 DEZ | 20:00",
-      "kuenstler": "LOISACH MARCI",
-      "location": "Backstage",
-      "genre": "WELTMUSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "29 DEZ | 20:30",
+      "datum": "30 DEZ | 20:30",
       "kuenstler": "MAX.BAB",
       "location": "Unterfahrt",
       "genre": "JAZZ",
@@ -134,6 +125,15 @@
       "kuenstler": "GUIDO MAY BIGBAND",
       "location": "Unterfahrt",
       "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "12 JAN | 20:00",
+      "kuenstler": "Sebastian Knauer & Johannes Strate",
+      "location": "Isarphilharmonie",
+      "genre": "POP",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
