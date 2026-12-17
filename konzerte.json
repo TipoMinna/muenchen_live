@@ -1,17 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-16T07:41:37+01:00",
+  "aktualisiert": "2026-12-17T07:42:23+01:00",
   "konzerte": [
-    {
-      "datum": "30 DEZ | 20:30",
-      "kuenstler": "MAX.BAB",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "31 DEZ | 16:00",
       "kuenstler": "Quadro Nuevo",
@@ -61,6 +52,15 @@
       "datum": "05 JAN | 20:30",
       "kuenstler": "BRAeNDLE • SCHWAGER • MAY",
       "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "07 JAN | 20:00",
+      "kuenstler": "SALTBRENNT",
+      "location": "Schlachthof",
       "genre": "JAZZ",
       "info1": "",
       "info2": "",
