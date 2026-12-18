@@ -1,17 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-17T07:42:23+01:00",
+  "aktualisiert": "2026-12-18T07:41:11+01:00",
   "konzerte": [
-    {
-      "datum": "31 DEZ | 16:00",
-      "kuenstler": "Quadro Nuevo",
-      "location": "Hochschule fuer Musik und Theater",
-      "genre": "JAZZ / WELTMUSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "02 JAN | 20:30",
       "kuenstler": "ERIKA STUCKY",
@@ -58,15 +49,6 @@
       "preis": "Unbekannt"
     },
     {
-      "datum": "07 JAN | 20:00",
-      "kuenstler": "SALTBRENNT",
-      "location": "Schlachthof",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
       "datum": "08 JAN | 20:00",
       "kuenstler": "LaFee",
       "location": "Backstage",
@@ -103,15 +85,6 @@
       "preis": "Unbekannt"
     },
     {
-      "datum": "09 JAN | 20:00",
-      "kuenstler": "tAKiDA",
-      "location": "Zenith",
-      "genre": "ROCK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
       "datum": "10 JAN | 17:00",
       "kuenstler": "NEUJAHRSKONZERT RUDI ZAPF & FREUNDE",
       "location": "Johannissaal",
@@ -134,6 +107,33 @@
       "kuenstler": "Sebastian Knauer & Johannes Strate",
       "location": "Isarphilharmonie",
       "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "12 JAN | 20:30",
+      "kuenstler": "MARIE KUHARS QHTETT",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "14 JAN | 20:00",
+      "kuenstler": "MAXJOSEPH",
+      "location": "Lustspielhaus",
+      "genre": "WELTMUSIK / JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "14 JAN | 20:30",
+      "kuenstler": "JESSE DAVIS QUARTET",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
