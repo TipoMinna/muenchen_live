@@ -1,7 +1,7 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-18T07:41:11+01:00",
+  "aktualisiert": "2026-12-19T07:34:01+01:00",
   "konzerte": [
     {
       "datum": "02 JAN | 20:30",
@@ -31,19 +31,19 @@
       "preis": "Unbekannt"
     },
     {
-      "datum": "05 JAN | 20:00",
-      "kuenstler": "The Sweet Simones",
-      "location": "Lustspielhaus",
+      "datum": "05 JAN | 20:30",
+      "kuenstler": "BRAeNDLE • SCHWAGER • MAY",
+      "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
     },
     {
-      "datum": "05 JAN | 20:30",
-      "kuenstler": "BRAeNDLE • SCHWAGER • MAY",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
+      "datum": "07 JAN | 15:30",
+      "kuenstler": "Der Nussknacker",
+      "location": "Prinzregententheater",
+      "genre": "BALLETT",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
@@ -62,15 +62,6 @@
       "kuenstler": "THE BUSTERS",
       "location": "Backstage",
       "genre": "WELTMUSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "09 JAN | 19:00",
-      "kuenstler": "The Rock'n'Roll Wrestling Bash",
-      "location": "Backstage",
-      "genre": "ROCK",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
@@ -132,6 +123,15 @@
     {
       "datum": "14 JAN | 20:30",
       "kuenstler": "JESSE DAVIS QUARTET",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "15 JAN | 20:30",
+      "kuenstler": "OLGA REZNICHENKO TRIO",
       "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "",
