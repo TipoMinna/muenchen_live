@@ -1,17 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-19T07:34:01+01:00",
+  "aktualisiert": "2026-12-21T08:01:55+01:00",
   "konzerte": [
-    {
-      "datum": "02 JAN | 20:30",
-      "kuenstler": "ERIKA STUCKY",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "04 JAN | 20:30",
       "kuenstler": "MUNICH UPTOWN JAZZ ORCHESTRA",
@@ -132,6 +123,15 @@
     {
       "datum": "15 JAN | 20:30",
       "kuenstler": "OLGA REZNICHENKO TRIO",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "16 JAN | 20:30",
+      "kuenstler": "LAWRENCE FIELDS SUPERSONIC",
       "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "",
