@@ -1,17 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-21T08:01:55+01:00",
+  "aktualisiert": "2026-12-22T07:48:27+01:00",
   "konzerte": [
-    {
-      "datum": "04 JAN | 20:30",
-      "kuenstler": "MUNICH UPTOWN JAZZ ORCHESTRA",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "05 JAN | 20:00",
       "kuenstler": "ALFONS HASENKNOPF & BAND",
@@ -132,6 +123,15 @@
     {
       "datum": "16 JAN | 20:30",
       "kuenstler": "LAWRENCE FIELDS SUPERSONIC",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "18 JAN | 20:30",
+      "kuenstler": "MUNICH COMPOSERS COLLECTIVE",
       "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "",
