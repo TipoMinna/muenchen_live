@@ -1,40 +1,13 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-26T07:37:38+01:00",
+  "aktualisiert": "2026-12-27T07:38:51+01:00",
   "konzerte": [
     {
-      "datum": "09 JAN | 15:30",
+      "datum": "10 JAN | 15:30",
       "kuenstler": "Der Nussknacker",
       "location": "Prinzregententheater",
       "genre": "BALLETT",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "09 JAN | 19:00",
-      "kuenstler": "The Rock'n'Roll Wrestling Bash",
-      "location": "Backstage",
-      "genre": "ROCK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "09 JAN | 20:00",
-      "kuenstler": "Ludwig Seuss",
-      "location": "Lustspielhaus",
-      "genre": "BLUES",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "09 JAN | 20:00",
-      "kuenstler": "tAKiDA",
-      "location": "Zenith",
-      "genre": "ROCK",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
@@ -76,6 +49,15 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "13 JAN | 20:00",
+      "kuenstler": "DONKEY KID",
+      "location": "Import Export Kreativquartier",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "14 JAN | 20:00",
       "kuenstler": "MAXJOSEPH",
       "location": "Lustspielhaus",
@@ -85,10 +67,28 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "14 JAN | 20:00",
+      "kuenstler": "Manfred Mann's Earth Band",
+      "location": "Muffatwerk - Muffathalle",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "14 JAN | 20:30",
       "kuenstler": "JESSE DAVIS QUARTET",
       "location": "Unterfahrt",
       "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "15 JAN | 20:00",
+      "kuenstler": "TALCO + THE RUMPLED",
+      "location": "Backstage",
+      "genre": "POP",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
