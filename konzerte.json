@@ -1,26 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-27T07:38:51+01:00",
+  "aktualisiert": "2026-12-28T08:04:00+01:00",
   "konzerte": [
-    {
-      "datum": "10 JAN | 15:30",
-      "kuenstler": "Der Nussknacker",
-      "location": "Prinzregententheater",
-      "genre": "BALLETT",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "10 JAN | 17:00",
-      "kuenstler": "NEUJAHRSKONZERT RUDI ZAPF & FREUNDE",
-      "location": "Johannissaal",
-      "genre": "WELTMUSIK",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "11 JAN | 20:30",
       "kuenstler": "GUIDO MAY BIGBAND",
@@ -98,6 +80,24 @@
       "kuenstler": "OLGA REZNICHENKO TRIO",
       "location": "Unterfahrt",
       "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "15 JAN | 22:00",
+      "kuenstler": "Shake The Fabrik Up!",
+      "location": "Pasinger Fabrik",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "16 JAN | 19:15",
+      "kuenstler": "Unheilig",
+      "location": "Zenith",
+      "genre": "POP",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
