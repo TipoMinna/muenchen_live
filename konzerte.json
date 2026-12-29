@@ -1,17 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-28T08:04:00+01:00",
+  "aktualisiert": "2026-12-29T08:04:51+01:00",
   "konzerte": [
-    {
-      "datum": "11 JAN | 20:30",
-      "kuenstler": "GUIDO MAY BIGBAND",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "12 JAN | 20:00",
       "kuenstler": "Sebastian Knauer & Johannes Strate",
@@ -132,6 +123,15 @@
     {
       "datum": "20 JAN | 20:30",
       "kuenstler": "SIMON COMTE NY QUARTET",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "25 JAN | 20:30",
+      "kuenstler": "MORITZ RENNER JAZZ ORCHESTRA",
       "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "",
