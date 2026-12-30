@@ -1,26 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-29T08:04:51+01:00",
+  "aktualisiert": "2026-12-30T07:51:25+01:00",
   "konzerte": [
-    {
-      "datum": "12 JAN | 20:00",
-      "kuenstler": "Sebastian Knauer & Johannes Strate",
-      "location": "Isarphilharmonie",
-      "genre": "POP",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "12 JAN | 20:30",
-      "kuenstler": "MARIE KUHARS QHTETT",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "13 JAN | 20:00",
       "kuenstler": "DONKEY KID",
@@ -121,8 +103,26 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "20 JAN | 20:00",
+      "kuenstler": "NOTHING BUT THIEVES",
+      "location": "Zenith",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "20 JAN | 20:30",
       "kuenstler": "SIMON COMTE NY QUARTET",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "21 JAN | 20:30",
+      "kuenstler": "MIXMONK",
       "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "",
