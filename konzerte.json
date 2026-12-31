@@ -1,17 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-30T07:51:25+01:00",
+  "aktualisiert": "2026-12-31T07:53:08+01:00",
   "konzerte": [
-    {
-      "datum": "13 JAN | 20:00",
-      "kuenstler": "DONKEY KID",
-      "location": "Import Export Kreativquartier",
-      "genre": "POP",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "14 JAN | 20:00",
       "kuenstler": "MAXJOSEPH",
@@ -106,6 +97,15 @@
       "datum": "20 JAN | 20:00",
       "kuenstler": "NOTHING BUT THIEVES",
       "location": "Zenith",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "20 JAN | 20:00",
+      "kuenstler": "NOTHING BUT THIEVES",
+      "location": "Olympiahalle",
       "genre": "POP",
       "info1": "",
       "info2": "",
