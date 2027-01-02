@@ -1,62 +1,8 @@
 {
   "projekt": "MUENCHEN LIVE",
   "demo": false,
-  "aktualisiert": "2026-12-31T07:53:08+01:00",
+  "aktualisiert": "2027-01-02T07:37:18+01:00",
   "konzerte": [
-    {
-      "datum": "14 JAN | 20:00",
-      "kuenstler": "MAXJOSEPH",
-      "location": "Lustspielhaus",
-      "genre": "WELTMUSIK / JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "14 JAN | 20:00",
-      "kuenstler": "Manfred Mann's Earth Band",
-      "location": "Muffatwerk - Muffathalle",
-      "genre": "POP",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "14 JAN | 20:30",
-      "kuenstler": "JESSE DAVIS QUARTET",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "15 JAN | 20:00",
-      "kuenstler": "TALCO + THE RUMPLED",
-      "location": "Backstage",
-      "genre": "POP",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "15 JAN | 20:30",
-      "kuenstler": "OLGA REZNICHENKO TRIO",
-      "location": "Unterfahrt",
-      "genre": "JAZZ",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
-    {
-      "datum": "15 JAN | 22:00",
-      "kuenstler": "Shake The Fabrik Up!",
-      "location": "Pasinger Fabrik",
-      "genre": "POP",
-      "info1": "",
-      "info2": "",
-      "preis": "Unbekannt"
-    },
     {
       "datum": "16 JAN | 19:15",
       "kuenstler": "Unheilig",
@@ -121,8 +67,53 @@
       "preis": "Unbekannt"
     },
     {
+      "datum": "21 JAN | 19:00",
+      "kuenstler": "Ricchi e Poveri Tour 26/27",
+      "location": "Olympiahalle",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
       "datum": "21 JAN | 20:30",
       "kuenstler": "MIXMONK",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "22 JAN | 20:00",
+      "kuenstler": "MALAKA HOSTEL",
+      "location": "Backstage",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "22 JAN | 20:30",
+      "kuenstler": "BREUER – HERMENAU QUARTET FEAT. TERRI LYNE CARRINGTON",
+      "location": "Unterfahrt",
+      "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "23 JAN | 19:00",
+      "kuenstler": "STAUBKIND",
+      "location": "Ampere im Muffatwerk",
+      "genre": "POP",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "23 JAN | 20:00",
+      "kuenstler": "JOYEUX ANNIVERSAIRE, DJANGO!",
       "location": "Unterfahrt",
       "genre": "JAZZ",
       "info1": "",
@@ -134,6 +125,15 @@
       "kuenstler": "MORITZ RENNER JAZZ ORCHESTRA",
       "location": "Unterfahrt",
       "genre": "JAZZ",
+      "info1": "",
+      "info2": "",
+      "preis": "Unbekannt"
+    },
+    {
+      "datum": "27 JAN | 20:00",
+      "kuenstler": "RØRY",
+      "location": "Hansa 39 (Feierwerk)",
+      "genre": "POP",
       "info1": "",
       "info2": "",
       "preis": "Unbekannt"
